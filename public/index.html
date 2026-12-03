@@ -555,9 +555,46 @@ footer .wm b span{color:var(--accent)}
 .btn.coral:hover,.pc .btn.buy:hover,#upBtn:hover,#demoGo:hover,#pgo:hover,#bnow:hover,.gate-cta #gSignup:hover{background:var(--accent-d)}
 .pc.week{background:linear-gradient(160deg,#0B2E4F 0%,#0E4D74 100%)}
 .dp.week{background:linear-gradient(160deg,#0B2E4F,#0E4D74)}
+
+/* ===== v9: liquid glass + flowing gradient ===== */
+.fx-grad{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#hero .fx-grad{z-index:2}
+#hero::after{background:linear-gradient(0deg,rgba(6,22,36,.55),transparent 42%)!important}
+[dir=rtl] #hero .fx-grad{transform:scaleX(-1)}
+.cta{background:#0B2E4F}
+.cta .fx-grad{z-index:0;border-radius:inherit}
+.cta::after{display:none}
+/* glass header: floating pill */
+header.top{background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;padding:10px 0 0;pointer-events:none}
+header.top .wrap{pointer-events:auto;position:relative;height:62px;border-radius:20px;padding-inline:14px 10px;
+ background:color-mix(in srgb,var(--bg) 76%,transparent);
+ -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+ border:1px solid color-mix(in srgb,#fff 55%,transparent);
+ box-shadow:0 10px 30px -12px rgba(8,30,50,.28),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.15);
+ transition:box-shadow .3s ease,background .3s ease}
+@media (prefers-color-scheme:dark){header.top .wrap{border-color:rgba(255,255,255,.12);box-shadow:0 10px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}}
+:root[data-theme=dark] header.top .wrap{border-color:rgba(255,255,255,.12);box-shadow:0 10px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-theme=light] header.top .wrap{border-color:color-mix(in srgb,#fff 55%,transparent);box-shadow:0 10px 30px -12px rgba(8,30,50,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+header.top .wrap::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 46%),radial-gradient(120% 90% at 10% 0%,rgba(79,209,227,.16),transparent 60%);mix-blend-mode:soft-light}
+header.top.scrolled .wrap{background:color-mix(in srgb,var(--bg) 72%,transparent);box-shadow:0 18px 40px -16px rgba(8,30,50,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+html.lg-refract header.top .wrap{-webkit-backdrop-filter:url(#lgRefract) blur(14px) saturate(1.7);backdrop-filter:url(#lgRefract) blur(14px) saturate(1.7)}
+@media(max-width:600px){header.top{padding:8px 0 0}header.top .wrap{height:58px;border-radius:18px;margin-inline:8px}}
+/* glass buttons on landing */
+.gate-cta #gLogin,.glassp{position:relative;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.42);
+ -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 28px -14px rgba(0,0,0,.55)}
+html.lg-refract .gate-cta #gLogin,html.lg-refract .glassp{-webkit-backdrop-filter:url(#lgRefract) blur(10px) saturate(1.6);backdrop-filter:url(#lgRefract) blur(10px) saturate(1.6)}
+.gate-cta #gLogin:hover{background:rgba(255,255,255,.2)}
+.gate-cta #gSignup{box-shadow:0 14px 30px -12px rgba(10,165,192,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+/* liquid sheen on logo sun */
+.logo svg circle{transition:filter .4s}
+.logo:hover svg circle{filter:drop-shadow(0 0 6px rgba(79,209,227,.9))}
+@media(prefers-reduced-motion:reduce){header.top .wrap{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lgRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="2.2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header class="top">
  <div class="wrap">
@@ -1381,6 +1418,49 @@ let guest=false;try{guest=sessionStorage.getItem(KEY+"-guest")==="1"}catch(e){}
 const h0=location.hash.slice(1);go(!S.user&&!guest?"welcome":(VIEWS.includes(h0)&&h0!=="welcome"?h0:"home"));
 if(!rm)show(0);else{spaused=true;show(0)}
 }
+
+/* ===== v9 effects ===== */
+(function(){
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ try{var b=(navigator.userAgentData&&navigator.userAgentData.brands)||[];if(b.some(function(x){return /Chromium/.test(x.brand)}))document.documentElement.classList.add('lg-refract')}catch(e){}
+ var hdr=document.querySelector('header.top');
+ function onSc(){if(hdr)hdr.classList.toggle('scrolled',(window.scrollY||0)>8)}
+ window.addEventListener('scroll',onSc,{passive:true});onSc();
+ var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ var FS=['precision mediump float;uniform vec2 r;uniform float t;uniform float mode;',
+ 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+ 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+ 'float fbm3(vec2 p){float v=0.,a=.5;for(int k=0;k<3;k++){v+=a*n(p);p=p*2.01+vec2(1.7,9.2);a*=.5;}return v;}',
+ 'void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 q=uv*vec2(ar,1.)*.85;float s=t*.045;',
+ 'float n1=fbm3(q*.9+vec2(s,-s*.6));float n2=fbm3(q*.7+vec2(-s*.5,s)+n1*1.3);',
+ 'float f=.5+.5*sin((q.x*1.3+q.y*.8)+s*2.+n2*3.2);float g=.5+.5*sin(q.y*2.1-s*1.4+n1*2.5);',
+ 'vec3 c0=vec3(.027,.11,.19),c1=vec3(.043,.18,.31),c2=vec3(.05,.38,.5),c3=vec3(.04,.6,.72),c4=vec3(.33,.82,.9);',
+ 'vec3 col=mix(c0,c1,smoothstep(.0,.7,f));col=mix(col,c2,smoothstep(.35,1.,f*g)*.9);col=mix(col,c3,smoothstep(.6,1.,f*g+.15*n2)*(mode>.5?.55:.7));col=mix(col,c4,smoothstep(.82,1.,f*g+.1*n1)*.35);',
+ 'float a=1.;if(mode>.5){if(ar>1.){a=mix(.86,0.,smoothstep(.0,.66,uv.x));a=max(a,smoothstep(.5,0.,uv.y)*.5);}else{a=smoothstep(.78,.05,uv.y)*.88;}a=clamp(a,0.,1.);}',
+'gl_FragColor=vec4(col*a,a);}'].join('\n');
+ function mk(host,mode){
+  var c=document.createElement('canvas');c.className='fx-grad';c.setAttribute('aria-hidden','true');
+  var gl=c.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return;
+  function sh(tp,src){var o=gl.createShader(tp);gl.shaderSource(o,src);gl.compileShader(o);return o}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'mode');gl.uniform1f(um,mode);
+  host.insertBefore(c,host.firstChild&&mode>.5?host.querySelector('.gtop'):host.firstChild);
+  var vis=true,raf=0,t0=performance.now()-Math.random()*2e4;
+  function size(){var d=Math.min(window.devicePixelRatio||1,1.5)*.6,w=Math.max(1,Math.round(c.clientWidth*d)),hh=Math.max(1,Math.round(c.clientHeight*d));if(c.width!==w||c.height!==hh){c.width=w;c.height=hh;gl.viewport(0,0,w,hh)}gl.uniform2f(ur,c.width,c.height)}
+  function draw(now){size();gl.uniform1f(ut,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(now){raf=0;if(!vis||document.hidden||!c.offsetParent)return;draw(now);raf=requestAnimationFrame(loop)}
+  function kick(){if(RM){draw(performance.now());return}if(!raf)raf=requestAnimationFrame(loop)}
+  if('IntersectionObserver'in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)kick()}).observe(c)}
+  document.addEventListener('visibilitychange',kick);window.addEventListener('resize',function(){if(RM)draw(performance.now())});
+  window.addEventListener('hashchange',function(){setTimeout(kick,60)});
+  kick();setTimeout(kick,400);
+ }
+ var hero=document.getElementById('hero');if(hero)mk(hero,1);
+ document.querySelectorAll('.cta').forEach(function(el){mk(el,0)});
+})();
 </script>
 </body>
 </html>
