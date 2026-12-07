@@ -598,6 +598,69 @@ html.lg-refract .gate-cta #gLogin,html.lg-refract .glassp{-webkit-backdrop-filte
 #hero3d canvas{width:100%!important;height:100%!important;display:block}
 @media(max-width:899px){#hero3d{left:0;right:0;margin:auto;top:64px;transform:none;width:min(92vw,440px);aspect-ratio:1/.8}}
 @media(max-width:899px) and (max-height:700px){#hero3d{display:none}}
+
+/* ===== v11: polish pass (Emil Kowalski · Impeccable · Taste) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--accent-ink:light-dark(#06708A,#5BD5E6);--on-accent:#04243A}
+/* contrast: navy ink on aqua surfaces (white on #0AA5C0 was 2.9:1) */
+.btn.coral,.pc .btn.buy,#heroPass,#upBtn,#demoGo,#pgo,#bnow,.cta .btn.white,.gate-cta #gSignup,.pc.week .btn.buy,
+.pc .pr em,.pc.week .tg,.route .ph .badge,.step::before,.avatar,.mk.stay{color:var(--on-accent)}
+.btn.coral:hover,.pc .btn.buy:hover,#upBtn:hover,#demoGo:hover,#pgo:hover,#bnow:hover,.gate-cta #gSignup:hover,.cta .btn.white:hover,.pc.week .btn.buy:hover{background:#2BBDD5;color:var(--on-accent)}
+.feat .badge,.tl .bn,.place .bn,.badge.coral,nav.bottom button.on,.cnt[style*="--coral"]{color:var(--accent-ink)!important}
+/* headings carry their own weight: drop decorative underline bars */
+.sec-head h2::after,.phead h1::after,.cta h2::after{display:none!important}
+.sec-head h2{margin-bottom:10px}
+/* browser surfaces */
+::selection{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit}
+html{accent-color:var(--accent);caret-color:var(--accent);scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
+a{text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.btn:focus-visible,button:focus-visible{outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
+.pr b,.pr s,.kv dd,.cnt,table td{font-variant-numeric:tabular-nums}
+/* motion: press feedback, specific properties, custom easing */
+.btn,button,.quick button,nav.bottom button{transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.btn:active,.quick button:active,.tabs button:active,.atabs button:active,.chips button:active,nav.top button:active{transform:scale(.97)}
+.card.route,.place,.pc,.quick button{transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out),border-color 200ms ease}
+.card.route .ph img{transition:transform 600ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+ .card.route:hover,.quick button:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(8,30,50,.35)}
+ .card.route:hover .ph img{transform:scale(1.03)}
+ .place:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+}
+.sheet{animation:sheetIn 260ms var(--ease-out)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@media(min-width:620px){@keyframes sheetIn{from{opacity:0;transform:scale(.96)}}}
+.view.on>*:first-child{animation:viewIn 280ms var(--ease-out)}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.sheet,.view.on>*:first-child{animation:fadeOnly 200ms ease}.btn:active,.quick button:active{transform:none}@keyframes fadeOnly{from{opacity:0}}}
+#map>.empty{color:#4a5861}
+/* benefits: one connected panel instead of five loose cards */
+#feats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#feats .feat{display:flex;flex-direction:column;gap:6px;border:0;border-radius:0;background:transparent;box-shadow:none;padding:26px 22px}
+#feats .feat+.feat{border-left:1px solid var(--line)}
+#feats .feat .ico{margin-bottom:10px}
+#feats .feat h3{font-size:18px}
+#feats .feat p{font-size:15px}
+#feats .feat .badge{margin-top:auto;padding-top:10px;font-size:13px}
+@media(max-width:1023px){
+ #feats{grid-template-columns:1fr}
+ #feats .feat{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:18px 18px}
+ #feats .feat .ico{grid-row:span 3;margin:0}
+ #feats .feat .badge{margin-top:4px;padding-top:0}
+ #feats .feat+.feat{border-left:0;border-top:1px solid var(--line)}
+}
+/* how it works: a connected stepper instead of boxed cards */
+#steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#steps .step{background:transparent;border:0;border-radius:0;padding:0;position:relative;box-shadow:none}
+#steps .step::before{width:36px;height:36px;margin-bottom:18px;position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg2)}
+#steps .step:not(:last-child)::after{content:"";position:absolute;top:17px;left:48px;right:-22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 15%,transparent))}
+#steps .step h3{font-size:19px}
+@media(max-width:899px){
+ #steps{grid-template-columns:1fr;gap:0}
+ #steps .step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding-bottom:26px}
+ #steps .step::before{grid-row:span 2;margin:0}
+ #steps .step:not(:last-child)::after{top:42px;bottom:4px;left:17px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 15%,transparent))}
+}
 </style>
 </head>
 <body>
