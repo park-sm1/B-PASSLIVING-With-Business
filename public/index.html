@@ -685,6 +685,15 @@ footer .fth{color:#fff;font-size:15px;margin-bottom:12px;font-weight:700}
  footer #ftSvc button,footer #ftSup button{min-height:44px;display:flex;align-items:center}
  header.top .btn,.btn.sm,#hsBtn{min-height:44px!important}
 }
+
+/* ===== v13: real places ===== */
+.realbox{margin-top:22px}
+.realbox:empty{display:none}
+.realhd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.realhd h3{font-size:17px}
+.realhd span{font-size:12.5px;color:var(--sub)}
+.place.real .go svg{width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.place.real{grid-template-columns:auto minmax(0,1fr) auto}
 </style>
 </head>
 <body>
@@ -831,6 +840,7 @@ footer .fth{color:#fff;font-size:15px;margin-bottom:12px;font-weight:700}
      <div class="chips" id="filters"></div>
     </div>
     <div class="plist" id="placeList"></div>
+    <div class="realbox" id="realBox" aria-live="polite"></div>
    </div>
   </div>
  </div>
@@ -924,6 +934,19 @@ remaining:"남은 기간|Remaining|残り|剩余|剩餘|Còn lại|เหลื�
 show_staff:"제휴처 직원에게 이 화면을 보여 주세요|Show this screen to partner staff|提携先のスタッフにこの画面を見せてください|请向合作商户员工出示此页面|請向合作商家員工出示此頁面|Hãy cho nhân viên đối tác xem màn hình này|แสดงหน้าจอนี้ให้พนักงานร้านพันธมิตร|Tunjukkan layar ini ke staf mitra|Ipakita ang screen na ito sa staff ng partner|Muestra esta pantalla al personal del socio|Montrez cet écran au personnel partenaire|Zeigen Sie diesen Bildschirm dem Partnerpersonal|Покажите этот экран сотруднику партнёра|أظهر هذه الشاشة لموظف الشريك|यह स्क्रीन पार्टनर स्टाफ़ को दिखाएँ|Түншийн ажилтанд энэ дэлгэцийг үзүүлнэ үү",
 mapH:"부산 제휴처 지도|Partner map of Busan|釜山提携先マップ|釜山合作商户地图|釜山合作商家地圖|Bản đồ đối tác Busan|แผนที่พันธมิตรปูซาน|Peta mitra Busan|Mapa ng mga partner sa Busan|Mapa de socios en Busan|Carte des partenaires à Busan|Partnerkarte Busan|Карта партнёров в Пусане|خريطة الشركاء في بوسان|बुसान पार्टनर मैप|Пусан дахь түншүүдийн газрын зураг",
 by_cat:"카테고리별|By category|カテゴリ別|按类别|依類別|Theo danh mục|ตามหมวดหมู่|Per kategori|Ayon sa kategorya|Por categoría|Par catégorie|Nach Kategorie|По категориям|حسب الفئة|श्रेणी अनुसार|Ангиллаар",
+osmT:"주변 실제 장소|Real places nearby|周辺の実際のスポット|附近的真实地点|附近的真實地點|Địa điểm thực gần đây|สถานที่จริงใกล้เคียง|Tempat nyata di sekitar|Mga totoong lugar sa malapit|Lugares reales cercanos|Lieux réels à proximité|Echte Orte in der Nähe|Реальные места рядом|أماكن حقيقية قريبة|आस-पास की असली जगहें|Ойролцоох бодит газрууд",
+osmSrc:"OpenStreetMap 실시간 데이터|Live OpenStreetMap data|OpenStreetMapのリアルタイムデータ|OpenStreetMap 实时数据|OpenStreetMap 即時資料|Dữ liệu OpenStreetMap trực tiếp|ข้อมูล OpenStreetMap แบบเรียลไทม์|Data OpenStreetMap langsung|Live na data ng OpenStreetMap|Datos de OpenStreetMap en vivo|Données OpenStreetMap en direct|Live-Daten von OpenStreetMap|Данные OpenStreetMap в реальном времени|بيانات OpenStreetMap مباشرة|OpenStreetMap का लाइव डेटा|OpenStreetMap-ийн шууд өгөгдөл",
+osmLoad:"불러오는 중…|Loading…|読み込み中…|加载中…|載入中…|Đang tải…|กำลังโหลด…|Memuat…|Naglo-load…|Cargando…|Chargement…|Wird geladen…|Загрузка…|جارٍ التحميل…|लोड हो रहा है…|Ачаалж байна…",
+osmNone:"주변에서 찾은 장소가 없어요|No places found nearby|周辺にスポットが見つかりません|附近没有找到地点|附近沒有找到地點|Không tìm thấy địa điểm gần đây|ไม่พบสถานที่ใกล้เคียง|Tidak ada tempat di sekitar|Walang nahanap na lugar sa malapit|No se encontraron lugares cerca|Aucun lieu trouvé à proximité|Keine Orte in der Nähe gefunden|Поблизости ничего не найдено|لم يتم العثور على أماكن قريبة|आस-पास कोई जगह नहीं मिली|Ойролцоо газар олдсонгүй",
+osmErr:"장소 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.|Couldn't load places. Please try again shortly.|スポット情報を読み込めませんでした。しばらくしてから再度お試しください。|无法加载地点信息，请稍后再试。|無法載入地點資訊，請稍後再試。|Không thể tải địa điểm. Vui lòng thử lại sau.|โหลดข้อมูลสถานที่ไม่ได้ โปรดลองอีกครั้งในภายหลัง|Gagal memuat tempat. Coba lagi sebentar lagi.|Hindi ma-load ang mga lugar. Subukang muli mamaya.|No se pudieron cargar los lugares. Inténtalo de nuevo en breve.|Impossible de charger les lieux. Réessayez dans un instant.|Orte konnten nicht geladen werden. Bitte gleich erneut versuchen.|Не удалось загрузить места. Попробуйте ещё раз позже.|تعذّر تحميل الأماكن. حاول مرة أخرى بعد قليل.|जगहें लोड नहीं हो सकीं। थोड़ी देर बाद फिर कोशिश करें।|Газрын мэдээллийг ачаалж чадсангүй. Түр хүлээгээд дахин оролдоно уу.",
+walk:"도보 {0}분|{0} min walk|徒歩{0}分|步行{0}分钟|步行{0}分鐘|Đi bộ {0} phút|เดิน {0} นาที|{0} mnt jalan kaki|{0} min lakad|{0} min a pie|{0} min à pied|{0} Min. zu Fuß|{0} мин пешком|{0} دقيقة سيرًا|{0} मिनट पैदल|Явганаар {0} мин",
+kmap:"카카오맵에서 보기|Open in Kakao Map|カカオマップで見る|在Kakao地图中查看|在Kakao地圖中查看|Xem trên Kakao Map|ดูใน Kakao Map|Buka di Kakao Map|Buksan sa Kakao Map|Ver en Kakao Map|Ouvrir dans Kakao Map|In Kakao Map öffnen|Открыть в Kakao Map|افتح في Kakao Map|Kakao Map में खोलें|Kakao Map-д нээх",
+route:"길찾기|Directions|ルート案内|路线|路線|Chỉ đường|เส้นทาง|Petunjuk arah|Direksyon|Cómo llegar|Itinéraire|Route|Маршрут|الاتجاهات|रास्ता|Чиглэл",
+sres:"지도 검색 결과|Map search results|地図の検索結果|地图搜索结果|地圖搜尋結果|Kết quả tìm trên bản đồ|ผลการค้นหาบนแผนที่|Hasil pencarian peta|Mga resulta sa mapa|Resultados en el mapa|Résultats sur la carte|Suchergebnisse auf der Karte|Результаты поиска на карте|نتائج البحث على الخريطة|मानचित्र खोज परिणाम|Газрын зургийн хайлтын үр дүн",
+mapDemo:"제휴처와 혜택은 시연용 예시예요. '주변 실제 장소'와 지도 검색은 OpenStreetMap에서 실시간으로 불러온 실제 장소예요.|Partners and benefits are demo examples. 'Real places nearby' and map search are loaded live from OpenStreetMap.|提携先と特典はデモ用の例です。「周辺の実際のスポット」と地図検索はOpenStreetMapからリアルタイムで読み込んだ実在の場所です。|合作商家和优惠为演示示例。“附近的真实地点”和地图搜索从OpenStreetMap实时加载。|合作商家與優惠為示範範例。「附近的真實地點」與地圖搜尋從OpenStreetMap即時載入。|Đối tác và ưu đãi là ví dụ minh họa. 'Địa điểm thực gần đây' và tìm kiếm bản đồ được tải trực tiếp từ OpenStreetMap.|พาร์ทเนอร์และสิทธิประโยชน์เป็นตัวอย่างสาธิต ส่วน 'สถานที่จริงใกล้เคียง' และการค้นหาบนแผนที่โหลดสดจาก OpenStreetMap|Mitra dan manfaat adalah contoh demo. 'Tempat nyata di sekitar' dan pencarian peta dimuat langsung dari OpenStreetMap.|Halimbawa lang para sa demo ang mga partner at benepisyo. Ang 'Mga totoong lugar sa malapit' at paghahanap sa mapa ay live na kinukuha mula sa OpenStreetMap.|Los socios y beneficios son ejemplos de demostración. Los 'Lugares reales cercanos' y la búsqueda en el mapa se cargan en vivo desde OpenStreetMap.|Les partenaires et avantages sont des exemples de démonstration. Les « Lieux réels à proximité » et la recherche sur la carte sont chargés en direct depuis OpenStreetMap.|Partner und Vorteile sind Demo-Beispiele. „Echte Orte in der Nähe“ und die Kartensuche werden live aus OpenStreetMap geladen.|Партнёры и бонусы — демонстрационные примеры. «Реальные места рядом» и поиск по карте загружаются из OpenStreetMap в реальном времени.|الشركاء والمزايا أمثلة توضيحية. يتم تحميل «أماكن حقيقية قريبة» والبحث في الخريطة مباشرة من OpenStreetMap.|पार्टनर और लाभ डेमो उदाहरण हैं। 'आस-पास की असली जगहें' और मानचित्र खोज OpenStreetMap से लाइव लोड होती हैं।|Түнш байгууллага, хөнгөлөлт нь жишээ юм. 'Ойролцоох бодит газрууд' болон газрын зургийн хайлт OpenStreetMap-ээс шууд ачаалагдана.",
+addr:"주소|Address|住所|地址|地址|Địa chỉ|ที่อยู่|Alamat|Address|Dirección|Adresse|Adresse|Адрес|العنوان|पता|Хаяг",
+hours:"영업시간|Hours|営業時間|营业时间|營業時間|Giờ mở cửa|เวลาทำการ|Jam buka|Oras|Horario|Horaires|Öffnungszeiten|Часы работы|ساعات العمل|समय|Цагийн хуваарь",
+osmCv:"정보는 지역 사용자들이 등록한 공개 데이터예요. 방문 전 다시 확인해 주세요.|This is open data added by local contributors. Check details before visiting.|地域のユーザーが登録したオープンデータです。訪問前に最新情報をご確認ください。|这是由当地用户添加的开放数据，到访前请再次确认。|這是由當地使用者新增的開放資料，到訪前請再次確認。|Đây là dữ liệu mở do người dùng địa phương đóng góp. Vui lòng kiểm tra lại trước khi đến.|เป็นข้อมูลเปิดที่ผู้ใช้ในพื้นที่เพิ่มไว้ โปรดตรวจสอบอีกครั้งก่อนไป|Ini data terbuka dari kontributor lokal. Periksa kembali sebelum berkunjung.|Bukas na datos ito mula sa mga lokal na contributor. Suriin muli bago pumunta.|Son datos abiertos aportados por la comunidad local. Verifícalos antes de ir.|Données ouvertes ajoutées par des contributeurs locaux. Vérifiez avant de vous déplacer.|Offene Daten von lokalen Beitragenden. Bitte vor dem Besuch prüfen.|Это открытые данные от местных участников. Проверьте перед визитом.|بيانات مفتوحة أضافها مساهمون محليون. تحقق منها قبل الزيارة.|यह स्थानीय योगदानकर्ताओं का खुला डेटा है। जाने से पहले जांच लें।|Энэ нь орон нутгийн хэрэглэгчдийн оруулсан нээлттэй өгөгдөл юм. Очихоосоо өмнө шалгана уу.",
 near:"숙소 주변|Near my stay|宿泊先周辺|住处附近|住處附近|Gần chỗ ở|ใกล้ที่พัก|Dekat penginapan|Malapit sa tuluyan|Cerca de mi alojamiento|Près de mon hébergement|In meiner Nähe|Рядом с жильём|بالقرب من إقامتي|मेरे ठहराव के पास|Буудлын ойролцоо",
 search:"검색|Search|検索|搜索|搜尋|Tìm kiếm|ค้นหา|Cari|Hanapin|Buscar|Rechercher|Suchen|Поиск|بحث|खोजें|Хайх",
 t_pass:"내 패스|My pass|マイパス|我的通行证|我的通行證|Thẻ của tôi|พาสของฉัน|Pass saya|Aking pass|Mi pase|Mon pass|Mein Pass|Мой пропуск|بطاقتي|मेरा पास|Миний пасс",
@@ -966,7 +989,7 @@ const L=o=>o?(ko()?o.ko:(o[lang]&&!Array.isArray(o.en)?o[lang]:deep(o.en))):"";
 
 /* ================= DATA ================= */
 const ICON={taxi:"M4 16.5v-3.2l1.8-4.6A2 2 0 0 1 7.7 7.4h8.6a2 2 0 0 1 1.9 1.3l1.8 4.6v3.2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM6.5 17.5V19M17.5 17.5V19M4.5 13h15M7.5 15.2h.01M16.5 15.2h.01M10 5h4",work:"M5 6.5a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6.5V15H5zM3 18h18M10 18v-.01",gym:"M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10",cafe:"M5 10h11v3.5A5.5 5.5 0 0 1 10.5 19A5.5 5.5 0 0 1 5 13.5zM16 11h1.2a2.3 2.3 0 0 1 0 4.6H16M8.5 3.5c-.8 1 .8 1.8 0 3M12.5 3.5c-.8 1 .8 1.8 0 3",food:"M7 3.5v17M4.5 3.5v4.2a2.5 2.5 0 0 0 5 0V3.5M17.5 20.5V3.5c-2.2 1.2-3.3 3.8-3.3 7.5h3.3",stay:"M3.5 19V6.5M3.5 14.5h17V19M20.5 14.5v-1.8a3 3 0 0 0-3-3H11v4.8M7.2 12.2a1.7 1.7 0 1 0 0-.01"};
-const svg=(c,cls)=>`<svg viewBox="0 0 24 24" class="${cls||""}"><path d="${ICON[c]}"/></svg>`;
+const svg=(c,cls)=>`<svg viewBox="0 0 24 24" class="${cls||""}"><path d="${ICON[c]||"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"}"/></svg>`;
 const PASSES=[
  {id:"day",name:"Living Day",days:3,list:79000,price:49000,v:{work:1,gym:1},
   desc:{ko:"짧은 출장과 미팅에 맞춘 패스",en:"For short business trips and meetings"},tag:{ko:"출장 추천",en:"Best for trips"}},
@@ -1228,7 +1251,7 @@ function placeSheet(p){
  if(!a&&p.v)act=`<p class="note" style="margin-bottom:10px">${K("패스를 구매하면 혜택을 쓸 수 있어요","Buy a pass to use this benefit")}</p><button class="btn coral full" data-go="pass">${t("cta_pass")}</button>`;
  open(pname(p),`<p style="color:var(--sub);margin-bottom:14px">${L(p.d)}</p>
  <dl class="kv" style="margin-bottom:16px"><dt>${K("지역","Area")}</dt><dd>${parea(p)}</dd><dt>${K("분류","Type")}</dt><dd>${t(p.cat)}</dd><dt>${K("혜택","Benefit")}</dt><dd style="color:var(--coral)">${L(p.bn)}</dd></dl>
- <p class="note" style="margin-bottom:16px">${K("운영 시간과 제휴 조건은 방문 전 제휴처에 확인해 주세요.","Check hours and terms with the partner before visiting.")}</p>${act}`);
+ <p class="note" style="margin-bottom:16px">${K("운영 시간과 제휴 조건은 방문 전 제휴처에 확인해 주세요.","Check hours and terms with the partner before visiting.")}</p>${p.ll?`<div class="grid g2" style="gap:10px;margin-bottom:10px"><a class="btn line full" href="${kmapLink(pname(p),p.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn line full" href="${krouteLink(pname(p),p.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`:""}${act}`);
  if($("useV"))$("useV").onclick=()=>{S.vouchers[p.v].used++;S.hist.unshift({ts:Date.now(),txt:pname(p)+" · "+(p.v==="work"?t("i_work"):t("i_gym")),amt:0});save();renderAll();close();toast(K("바우처를 사용했어요","Voucher used"))};
  if($("useF"))$("useF").onclick=()=>fbSheet(p);
  if($("toPin"))$("toPin").onclick=()=>{close();myTab="voucher";go("my");renderMy()};
@@ -1241,14 +1264,14 @@ function fbSheet(p){
 
 /* ================= MAP ================= */
 const F={mode:"cat",cat:"all",q:"",stay:"shilla",sel:null};
-let map=null,markers={},baseLayer=null,fallback=false,tileErr=0,nearLayer=null;
+let map=null,markers={},baseLayer=null,fallback=false,tileErr=0,nearLayer=null,altTiles=false,realLayer=null,REAL=[],realKey="",realSeq=0,SRES=null;
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 function initMap(){
  if(map){map.invalidateSize();return}
  if(typeof window.L==="undefined"){$("map").innerHTML=`<div class="empty" style="padding-top:120px">${K("지도 라이브러리를 불러오지 못했어요. 아래 목록으로 찾아 주세요.","Couldn't load the map library. Use the list instead.")}</div>`;return}
  map=window.L.map("map",{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([35.135,129.095],12);
  baseLayer=window.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
- baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback)useFallback()});
+ baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback){if(!altTiles){altTiles=true;tileErr=0;map.removeLayer(baseLayer);baseLayer=window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback)useFallback()});baseLayer.on("tileload",()=>{tileErr=-999})}else useFallback()}});
  baseLayer.on("tileload",()=>{tileErr=-999});
  map.on("click",()=>{F.sel=null;paintMarkers()});
  PLACES.filter(p=>p.ll).forEach(p=>{
@@ -1273,7 +1296,7 @@ function useFallback(){
  Object.values(markers).forEach(m=>{m.remove();m.addTo(map)});
  mapNote();
 }
-function mapNote(){$("mapNote").innerHTML=fallback?K("이 미리보기 환경에서는 지도 타일을 불러올 수 없어 간이 지도로 보여요. 배포한 사이트에서는 실제 지도(OpenStreetMap)가 표시돼요. 핀 위치는 지역 기준 대략값이에요.","Map tiles can't load in this preview, so a simplified map is shown. The deployed site shows the real map (OpenStreetMap). Pin positions are approximate."):K("마커를 누르면 상세 정보가 열려요. 핀 위치는 지역 기준 대략값이에요.","Tap a marker for details. Pin positions are approximate.")}
+function mapNote(){$("mapNote").innerHTML=fallback?K("이 미리보기 환경에서는 지도 타일을 불러올 수 없어 간이 지도로 보여요. 배포한 사이트에서는 실제 지도(OpenStreetMap)가 표시돼요. 핀 위치는 지역 기준 대략값이에요.","Map tiles can't load in this preview, so a simplified map is shown. The deployed site shows the real map (OpenStreetMap). Pin positions are approximate."):t("mapDemo")}
 function filtered(){
  let list=PLACES.filter(p=>p.ll&&(F.cat==="all"||p.cat===F.cat));
  if(F.q){const q=F.q.toLowerCase();list=list.filter(p=>(p.name+p.en+p.area+p.aen).toLowerCase().includes(q))}
@@ -1296,20 +1319,74 @@ function renderMap(fit){
  $("stayPick").innerHTML=STAYS.map(s=>`<option value="${s.id}" ${s.id===F.stay?"selected":""}>${ko()?s.name:tr(s.en)}</option>`).join("");
  $("filters").innerHTML=["all","stay","food","cafe","gym","work"].map(c=>`<button class="${F.cat===c?"on":""}" data-f="${c}">${t(c)}</button>`).join("");
  $("q").placeholder=K("장소, 지역 검색 (예: 센텀, 시장)","Search place or area (e.g. Centum)");$("qBtn").textContent=t("search");
- renderList();mapNote();
+ renderList();mapNote();loadReal();
  if(!map)return;
  paintMarkers();
  const {list,base}=filtered();
  if(nearLayer){map.removeLayer(nearLayer);nearLayer=null}
- if(F.mode==="near"){nearLayer=window.L.layerGroup([window.L.circle(base.ll,{radius:2000,color:"#FF6B4A",weight:1.5,fillColor:"#FF6B4A",fillOpacity:.07,interactive:false}),window.L.circleMarker(base.ll,{radius:9,color:"#fff",weight:3,fillColor:"#FF6B4A",fillOpacity:1}).bindTooltip(ko()?base.name:tr(base.en),{permanent:false})]).addTo(map)}
+ if(F.mode==="near"){nearLayer=window.L.layerGroup([window.L.circle(base.ll,{radius:1000,color:"#0AA5C0",weight:1.5,fillColor:"#0AA5C0",fillOpacity:.06,interactive:false}),window.L.circleMarker(base.ll,{radius:9,color:"#fff",weight:3,fillColor:"#0B2E4F",fillOpacity:1}).bindTooltip(ko()?base.name:tr(base.en),{permanent:false})]).addTo(map)}
  if(fit){const pts=(F.mode==="near"?[base.ll].concat(list.slice(0,4).map(p=>p.ll)):list.map(p=>p.ll));if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:15});else if(pts.length)map.setView(pts[0],15)}
 }
 $("mapMode").onclick=e=>{const b=e.target.closest("button");if(b){F.mode=b.dataset.m;renderMap(true)}};
 $("filters").onclick=e=>{const b=e.target.closest("[data-f]");if(b){F.cat=b.dataset.f;renderMap(true)}};
 $("stayPick").onchange=e=>{F.stay=e.target.value;renderMap(true)};
-const doQ=()=>{F.q=$("q").value.trim();renderMap(true)};
-$("qBtn").onclick=doQ;$("q").addEventListener("keydown",e=>{if(e.key==="Enter")doQ()});$("q").addEventListener("input",e=>{if(!e.target.value){F.q="";renderMap(true)}});
+const doQ=()=>{F.q=$("q").value.trim();SRES=null;renderMap(true);if(F.q)geoSearch(F.q)};
+$("qBtn").onclick=doQ;$("q").addEventListener("keydown",e=>{if(e.key==="Enter")doQ()});$("q").addEventListener("input",e=>{if(!e.target.value){F.q="";SRES=null;renderMap(true)}});
 $("placeList").addEventListener("mouseover",e=>{const b=e.target.closest("[data-place]");if(b&&map&&markers[b.dataset.place]&&F.sel!==b.dataset.place){F.sel=b.dataset.place;paintMarkers()}});
+
+/* ===== real places: OpenStreetMap (Overpass + Nominatim) ===== */
+const OSMQ={all:'nwr["amenity"~"^(cafe|restaurant|fast_food)$"]',cafe:'nwr["amenity"="cafe"]',food:'nwr["amenity"~"^(restaurant|fast_food)$"]',gym:'nwr["leisure"="fitness_centre"]',stay:'nwr["tourism"~"^(hotel|guest_house|hostel|motel)$"]',work:'nwr["amenity"="coworking_space"];nwr["office"="coworking"]'};
+function osmKind(g){g=g||{};if(g.amenity==="cafe")return"cafe";if(/restaurant|fast_food/.test(g.amenity||""))return"food";if(g.leisure==="fitness_centre")return"gym";if(g.tourism)return"stay";if(g.amenity==="coworking_space"||g.office==="coworking")return"work";return"spot"}
+function osmName(g){return (ko()?(g["name:ko"]||g.name):(g["name:"+lang]||g["name:en"]||g.name))||g.name||g["name:ko"]||g["name:en"]||""}
+function osmAddr(g){const a=[g["addr:city"],g["addr:district"],g["addr:street"],g["addr:housenumber"]].filter(Boolean).join(" ");return a||g["addr:full"]||""}
+function kmapLink(n,ll){return "https://map.kakao.com/link/map/"+encodeURIComponent(n)+","+ll[0]+","+ll[1]}
+function krouteLink(n,ll){return "https://map.kakao.com/link/to/"+encodeURIComponent(n)+","+ll[0]+","+ll[1]}
+function distTxt(d){return d<1?Math.round(d*1000)+"m":d.toFixed(1)+"km"}
+function walkTxt(d){return t("walk").replace("{0}",Math.max(1,Math.round(d*1000/70)))}
+async function loadReal(){
+ const box=$("realBox");if(!box)return;
+ if(F.mode!=="near"&&!SRES){box.innerHTML="";clearReal();return}
+ if(SRES){paintReal(SRES.items,t("sres"),SRES.err);return}
+ const base=STAYS.find(x=>x.id===F.stay)||STAYS[0];const key=F.stay+"|"+F.cat;
+ if(key===realKey&&REAL.length){paintReal(REAL,t("osmT"));return}
+ realKey=key;REAL=[];const seq=++realSeq;
+ box.innerHTML=`<div class="realhd"><h3>${t("osmT")}</h3><span>${t("osmSrc")}</span></div><p class="note">${t("osmLoad")}</p>`;
+ const q=(OSMQ[F.cat]||OSMQ.all).split(";").map(x=>x+"(around:1000,"+base.ll[0]+","+base.ll[1]+");").join("");
+ try{
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent("[out:json][timeout:15];("+q+");out center 80;"),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:ctl.signal});
+  clearTimeout(to);if(!r.ok)throw 0;const j=await r.json();if(seq!==realSeq)return;
+  const seen=new Set();
+  REAL=(j.elements||[]).map(e=>{const g=e.tags||{};const ll=e.lat!=null?[e.lat,e.lon]:(e.center?[e.center.lat,e.center.lon]:null);const n=osmName(g);return ll&&n?{id:"o"+e.id,n,ll,g,k:osmKind(g),d:hav(base.ll,ll)}:null}).filter(x=>x&&!seen.has(x.n)&&seen.add(x.n)).sort((a,b)=>a.d-b.d).slice(0,12);
+  paintReal(REAL,t("osmT"));
+ }catch(e){if(seq!==realSeq)return;realKey="";paintReal([],t("osmT"),true)}
+}
+async function geoSearch(q){
+ const seq=++realSeq;SRES={items:[],loading:true};
+ $("realBox").innerHTML=`<div class="realhd"><h3>${t("sres")}</h3><span>${t("osmSrc")}</span></div><p class="note">${t("osmLoad")}</p>`;
+ try{
+  const u="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=kr&bounded=1&viewbox=128.75,35.40,129.35,34.95&accept-language="+(ko()?"ko":lang+",en")+"&q="+encodeURIComponent(q);
+  const r=await fetch(u,{headers:{"Accept":"application/json"}});if(!r.ok)throw 0;const j=await r.json();if(seq!==realSeq)return;
+  const base=STAYS.find(x=>x.id===F.stay)||STAYS[0];
+  SRES={items:j.map(e=>{const ll=[+e.lat,+e.lon];const n=(e.name||e.display_name.split(",")[0]);return {id:"n"+e.place_id,n,ll,sub:(e.display_name.split(",")[2]||"").trim(),g:{"addr:full":e.display_name.split(",").slice(0,4).join(","),amenity:e.type,tourism:e.category==="tourism"?e.type:undefined,leisure:e.category==="leisure"?e.type:undefined},k:osmKind({amenity:e.type,tourism:e.category==="tourism"?e.type:undefined,leisure:e.category==="leisure"?e.type:undefined}),d:hav(base.ll,ll)}})};
+  paintReal(SRES.items,t("sres"));
+  if(map&&SRES.items.length){const pts=SRES.items.map(x=>x.ll);const fit=()=>{if(pts.length===1)map.setView(pts[0],16);else map.fitBounds(pts,{padding:[40,40],maxZoom:16})};if(map._animatingZoom)map.once("zoomend",fit);else fit()}
+ }catch(e){if(seq!==realSeq)return;SRES={items:[],err:true};paintReal([],t("sres"),true)}
+}
+function clearReal(){if(realLayer&&map){map.removeLayer(realLayer);realLayer=null}}
+function paintReal(items,title,err){
+ const box=$("realBox");
+ box.innerHTML=`<div class="realhd"><h3>${title}</h3><span>${t("osmSrc")}</span></div>`+(err?`<p class="note">${t("osmErr")}</p>`:items.length?`<div class="plist real">${items.map(x=>`<button class="place real" data-real="${x.id}"><span class="ico">${svg(x.k)}</span><span><b>${esc(x.n)}</b><span>${x.k==="spot"?esc(x.sub||""):t(x.k)} · ${distTxt(x.d)} · ${walkTxt(x.d)}</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join("")}</div>`:`<p class="note">${t("osmNone")}</p>`);
+ clearReal();if(!map||!items.length)return;
+ realLayer=window.L.layerGroup(items.map(x=>window.L.circleMarker(x.ll,{radius:8,color:"#fff",weight:3,fillColor:"#0AA5C0",fillOpacity:1}).bindTooltip(esc(x.n),{direction:"top"}).on("click",()=>realSheet(x)))).addTo(map);
+}
+function realSheet(x){
+ const a=osmAddr(x.g),h=x.g.opening_hours;
+ open(esc(x.n),`<dl class="kv" style="margin-bottom:16px">${x.k==="spot"?"":`<dt>${K("분류","Type")}</dt><dd>${t(x.k)}</dd>`}${a?`<dt>${t("addr")}</dt><dd>${esc(a)}</dd>`:""}${h?`<dt>${t("hours")}</dt><dd>${esc(h)}</dd>`:""}<dt>${t("near")}</dt><dd>${distTxt(x.d)} · ${walkTxt(x.d)}</dd></dl>
+ <p class="note" style="margin-bottom:16px">${t("osmCv")}</p>
+ <div class="grid g2" style="gap:10px"><a class="btn line full" href="${kmapLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn full" href="${krouteLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-real]");if(!b)return;const x=(SRES&&SRES.items||[]).concat(REAL).find(y=>y.id===b.dataset.real);if(x){if(map){const f=()=>map.setView(x.ll,17);if(map._animatingZoom)map.once("zoomend",f);else f()}realSheet(x)}});
 
 /* ================= RENDER: HOME ================= */
 function passCard(p){
