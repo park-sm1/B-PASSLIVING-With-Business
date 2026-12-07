@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B·PASS Living</title>
+<meta name="description" content="부산에 머무는 출장자·워케이셔너를 위한 생활 패스. 택시, 워크스페이스, 헬스장, 카페·맛집 혜택을 패스 하나로.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="B·PASS Living">
+<meta property="og:description" content="부산에 머무는 동안, 패스 하나로. 이동·업무·운동·식사까지.">
+<meta property="og:url" content="https://b-passliving-with-business.onrender.com/">
+<meta name="theme-color" content="#0B2E4F">
 <meta name="theme-color" content="#F5F9FB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lgB%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230E4A6E%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%230B2E4F%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23071E33%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lgS%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239BEAF4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230AA5C0%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22lgC%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2239.5%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23lgB%29%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2235%22%20r%3D%2211%22%20fill%3D%22url%28%23lgS%29%22%20clip-path%3D%22url%28%23lgC%29%22%2F%3E%3Cpath%20d%3D%22M8%2034.5C14%2032%2018.5%2026%2021%2015.5M21%2015.5C24.5%2027.5%2039.5%2027.5%2043%2015.5M43%2015.5C45.5%2026%2050%2032%2056%2034.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2014v26M43%2014v26%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6.5%2040h51%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15%2048.5c2.8-2.2%205.7-2.2%208.5%200s5.7%202.2%208.5%200%205.7-2.2%208.5%200%205.7%202.2%208.5%200%22%20stroke%3D%22%234FD1E3%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2263%22%20height%3D%2263%22%20rx%3D%2215.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.14%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -661,9 +667,28 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
  #steps .step::before{grid-row:span 2;margin:0}
  #steps .step:not(:last-child)::after{top:42px;bottom:4px;left:17px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 15%,transparent))}
 }
+
+/* ===== v12: audit fixes ===== */
+.skip{position:fixed;left:12px;top:12px;transform:translateY(-200%);z-index:200;background:var(--panel);color:var(--ink);padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);font-weight:700;text-decoration:none;transition:transform 180ms var(--ease-out)}
+.skip:focus-visible{transform:none}
+main:focus{outline:none}
+footer .fth{color:#fff;font-size:15px;margin-bottom:12px;font-weight:700}
+.dots .wrap{align-items:flex-end}
+.spp{flex:0 0 44px!important;max-width:44px!important;width:44px;height:44px;padding:0!important;margin-left:auto;display:grid;place-items:center;border-radius:50%!important;border:1px solid rgba(255,255,255,.42)!important;background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+.spp svg{width:16px;height:16px;fill:currentColor}
+.spp:active{transform:scale(.95)}
+#dots.paused button.on span i{animation-play-state:paused}
+.dots button:not(.spp){min-height:44px}
+@media (max-width:899px),(pointer:coarse){
+ .btn,.chips button,#langBtn,.tabs button,.atabs button{min-height:44px}
+ header.top .logo svg{width:44px;height:44px}
+ footer #ftSvc button,footer #ftSup button{min-height:44px;display:flex;align-items:center}
+ header.top .btn,.btn.sm,#hsBtn{min-height:44px!important}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" id="skipL">본문으로 건너뛰기</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lgRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="2.2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header class="top">
@@ -679,7 +704,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
  </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- ================= WELCOME (landing) ================= -->
 <section class="view" id="v-welcome">
  <div class="hero land" id="hero">
@@ -835,8 +860,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
     <div class="logo" style="margin-bottom:14px"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E4A6E"/><stop offset=".55" stop-color="#0B2E4F"/><stop offset="1" stop-color="#071E33"/></linearGradient><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BEAF4"/><stop offset="1" stop-color="#0AA5C0"/></linearGradient><clipPath id="lgC"><rect x="0" y="0" width="64" height="39.5"/></clipPath></defs><rect width="64" height="64" rx="16" fill="url(#lgB)"/><circle cx="32" cy="35" r="11" fill="url(#lgS)" clip-path="url(#lgC)"/><path d="M8 34.5C14 32 18.5 26 21 15.5M21 15.5C24.5 27.5 39.5 27.5 43 15.5M43 15.5C45.5 26 50 32 56 34.5" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M21 14v26M43 14v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M6.5 40h51" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M15 48.5c2.8-2.2 5.7-2.2 8.5 0s5.7 2.2 8.5 0 5.7-2.2 8.5 0 5.7 2.2 8.5 0" stroke="#4FD1E3" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".14"/></svg><span class="wm"><b>B<span>·</span>PASS<em>Living</em></b><small>WORK SMART, STAY BUSAN</small></span></div>
     <p id="ftAbout" style="max-width:32ch"></p>
    </div>
-   <div><h4 id="ftH1"></h4><div id="ftSvc"></div></div>
-   <div><h4 id="ftH2"></h4><div id="ftSup"></div></div>
+   <div><h2 class="fth" id="ftH1"></h2><div id="ftSvc"></div></div>
+   <div><h2 class="fth" id="ftH2"></h2><div id="ftSup"></div></div>
   </div>
   <div class="legal"><p>© 2026 B·PASS Living · Team 디역비</p><p id="ftProto"></p></div>
  </div>
@@ -1027,7 +1052,7 @@ function go(v,keepScroll){
  if(!VIEWS.includes(v))v="home";
  if(v!==cur){cur=v;document.querySelectorAll("main .view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.body.classList.toggle("gate",v==="welcome");if(!keepScroll)window.scrollTo(0,0);if(v==="welcome"&&!spaused)show(si);else clearTimeout(stimer)}
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===v));
- try{if(location.hash!=="#"+v)location.hash=v}catch(e){}
+ try{if(location.hash!=="#"+v){const y=scrollY;location.hash=v;window.scrollTo({top:keepScroll?y:0,behavior:"instant"})}}catch(e){}
  if(v==="map")setTimeout(initMap,30);
 }
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();close();go(g.dataset.go)}});
@@ -1038,16 +1063,17 @@ const SL=[{loc:{ko:"해운대 · Haeundae",en:"Haeundae, Busan"},t:"h1t",p:"h1p"
 const DUR=6000;let si=0,stimer=null,spaused=false;
 function renderHeroText(){
  $("caps").innerHTML=SL.map((s,i)=>`<div class="cap ${i===si?"on":""}" data-c="${i}"><span class="loc"><i></i>${L(s.loc)}</span><h1>${t(s.t)}</h1><p>${t(s.p)}</p></div>`).join("");
- $("dots").innerHTML=SL.map((s,i)=>`<button data-d="${i}" style="--dur:${DUR}ms" class="${i===si?"on":i<si?"done":""}" aria-label="${L(s.lab)}"><span><i></i></span><em>${String(i+1).padStart(2,"0")} ${L(s.lab)}</em></button>`).join("");
+ $("dots").innerHTML=SL.map((s,i)=>`<button data-d="${i}" style="--dur:${DUR}ms" class="${i===si?"on":i<si?"done":""}" aria-label="${L(s.lab)}"><span><i></i></span><em>${String(i+1).padStart(2,"0")} ${L(s.lab)}</em></button>`).join("")+`<button class="spp" id="spp" type="button" aria-pressed="${spaused}" aria-label="${spaused?K("슬라이드 재생","Play slides"):K("슬라이드 일시정지","Pause slides")}"><svg viewBox="0 0 24 24" aria-hidden="true">${spaused?'<path d="M8 5.5v13l10.5-6.5z"/>':'<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>'}</svg></button>`;$("dots").classList.toggle("paused",spaused);
 }
 function show(i){
  si=(i+SL.length)%SL.length;
  document.querySelectorAll("#hero .slide").forEach(s=>s.classList.toggle("on",+s.dataset.s===si));
- document.querySelectorAll("#caps .cap").forEach(c=>c.classList.toggle("on",+c.dataset.c===si));
+ document.querySelectorAll("#caps .cap").forEach(c=>{const o=+c.dataset.c===si;c.classList.toggle("on",o);c.setAttribute("aria-hidden",o?"false":"true")});
  document.querySelectorAll("#dots button").forEach((b,j)=>{b.classList.remove("on","done");void b.offsetWidth;b.classList.add(j===si?"on":j<si?"done":"x")});
  clearTimeout(stimer);if(!spaused&&cur==="welcome")stimer=setTimeout(()=>show(si+1),DUR);
 }
-$("dots").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b)show(+b.dataset.d)});
+$("dots").addEventListener("click",e=>{if(e.target.closest("#spp")){spaused=!spaused;clearTimeout(stimer);renderHeroText();show(si);$("spp").focus();return}const b=e.target.closest("[data-d]");if(b)show(+b.dataset.d)});
+$("skipL").addEventListener("click",e=>{e.preventDefault();const m=document.getElementById("main");m.focus({preventScroll:true});m.scrollIntoView({block:"start"})});
 const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let tx=null;$("hero").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 $("hero").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(si+(dx<0?1:-1));tx=null});
@@ -1299,7 +1325,7 @@ function renderHome(){
  renderHeroText();
  $("gLogin").textContent=t("login");$("gSignup").textContent=t("signup");$("gGuest").textContent=K("로그인 없이 둘러보기 →","Browse without signing in →");
  $("langBtn2").querySelector(".lname2").textContent=LANGS[LI[lang]][1];
- $("hiT").textContent=S.user?KV(`${uname()}님, 반가워요`,"Hi, {0}",uname()):K("반가워요","Welcome");
+ $("mapH").textContent=t("map");$("hiT").hidden=!S.user;$("hiT").textContent=S.user?KV(`${uname()}님, 반가워요`,"Hi, {0}",uname()):K("반가워요","Welcome");
  $("hiH").textContent=isActive()?K("오늘도 부산에서 일하고, 머물러요","Work and stay in Busan today"):K("부산에 머무는 동안, 패스 하나로","One pass for your stay in Busan");
  $("quick").innerHTML=[["pass","M3 5h18v14H3zM3 10h18M7 15h4",t("dpT")],["map","M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",t("map")],["picks","M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",t("picks")],["my","M4 5h16v14H4zM8 9h8M8 13h5",t("t_v")]].map(q=>`<button data-go="${q[0]}"${q[0]==="my"?' data-mytab="voucher"':''}><svg viewBox="0 0 24 24"><path d="${q[1]}"/></svg>${q[2]}</button>`).join("");
  const a=isActive(),st=$("homeStatus");st.classList.toggle("active",a);
