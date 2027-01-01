@@ -757,8 +757,12 @@ const DEF=()=>({start:nextMon(),days:3,stay:"shilla",purpose:"biz",work:1,gym:1,
 function ownStay(b){const i=STAYS.findIndex(s=>s.id==="own");if(i>=0)STAYS.splice(i,1);if(b)STAYS.push({id:"own",name:b.n,en:b.n,ll:b.ll})}
 if(S.trip&&S.trip.base)ownStay(S.trip.base);
 async function findPlace(q){if(KP)return (await KP.find(q)).map(x=>({n:x.n,ll:x.ll,sub:x.g["addr:full"]||""}));
- const j=await(await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=kr&bounded=1&viewbox=128.75,35.40,129.35,34.95&accept-language="+(ko()?"ko":lang+",en")+"&q="+encodeURIComponent(q))).json();
- return j.map(e=>({n:(e.name||e.display_name.split(",")[0]).slice(0,60),ll:[+(+e.lat).toFixed(5),+(+e.lon).toFixed(5)],sub:e.display_name.split(",").slice(1,4).join(",").trim()}))}
+ const jf=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{return await(await fetch(u,{signal:c.signal})).json()}finally{clearTimeout(t)}},e=encodeURIComponent(q),fx=v=>+(+v).toFixed(5);
+ const [a,b]=await Promise.allSettled([jf("https://photon.komoot.io/api/?limit=10&bbox=128.75,34.95,129.35,35.40&q="+e),jf("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=kr&bounded=1&viewbox=128.75,35.40,129.35,34.95&accept-language="+(ko()?"ko":lang+",en")+"&q="+e)]);
+ const bed=/^(hotel|motel|hostel|guest_house|apartment|resort)$/,out=[];
+ if(a.status==="fulfilled")(a.value.features||[]).forEach(f=>{const g=f.properties;if(g.name&&!/stop|station|platform/.test(g.osm_value))out.push({n:g.name.slice(0,60),ll:[fx(f.geometry.coordinates[1]),fx(f.geometry.coordinates[0])],sub:[g.district||g.city,g.street].filter(Boolean).join(", "),h:bed.test(g.osm_value)})});
+ if(b.status==="fulfilled")b.value.forEach(x=>out.push({n:(x.name||x.display_name.split(",")[0]).slice(0,60),ll:[fx(x.lat),fx(x.lon)],sub:x.display_name.split(",").slice(1,4).join(",").trim(),h:bed.test(x.type)}));
+ return out.sort((x,y)=>y.h-x.h).filter((x,i,l)=>l.findIndex(y=>hav(x.ll,y.ll)<.05)===i).slice(0,6)}
 const baseOf=tr=>STAYS.find(s=>s.id===tr.stay)||STAYS[0];
 const stayName=s=>ko()?s.name:tr(s.en);
 const itTitle=i=>i.p&&P(i.p)?pname(P(i.p)):i.k?t(i.k):i.tt||"";
@@ -822,7 +826,10 @@ function renderPlan(){
   <div class="cta-row wide"><button class="btn lg">${t("gen")}</button>${T?`<button type="button" class="btn lg line" id="pX">${K("취소","Cancel")}</button>`:""}</div></form>`;
   $("planSide").innerHTML=`<div class="pph">${pic("1672671187899-a10f547341f1","40vw",[600,1000,1500])}</div>`;
   $("pS").onchange=e=>{x.start=e.target.value||x.start};$("pB").onchange=e=>{const f=e.target.value==="?";$("pF").hidden=!f;if(f)$("pQ").focus();else x.stay=e.target.value};
-  const sg=async()=>{const q=$("pQ").value.trim(),R=$("pRs");if(!q)return;R.innerHTML=`<p class="note">${t("osmLoad")}</p>`;try{const a=await findPlace(q);R.innerHTML=a.length?a.map((y,i)=>`<button type="button" data-i="${i}"><b>${esc(y.n)}</b><span>${esc(y.sub)}</span></button>`).join(""):`<p class="note">${K("찾는 곳이 없어요. 이름을 짧게 바꿔 보세요.","No match. Try a shorter name.")}</p>`;R.onclick=e=>{const b=e.target.closest("button");if(!b)return;const y=a[b.dataset.i];x.base={n:y.n,ll:y.ll};x.stay="own";ownStay(x.base);renderPlan()}}catch(e){R.innerHTML=`<p class="note">${t("osmErr")}</p>`}};
+  const sg=async()=>{const q=$("pQ").value.trim(),R=$("pRs");if(!q)return;R.innerHTML=`<p class="note">${t("osmLoad")}</p>`;let a=[];try{a=await findPlace(q)}catch(e){}
+   const ok=(n,ll)=>{x.base={n:n.slice(0,60),ll};x.stay="own";ownStay(x.base);renderPlan()};
+   R.innerHTML=a.map((y,i)=>`<button type="button" data-i="${i}"><b>${esc(y.n)}</b><span>${esc(y.sub)}</span></button>`).join("")+`<p class="note">${tf("nf",esc(q))}</p><div class="chips">${AREAS.map((z,i)=>`<button type="button" data-a="${i}">${ko()?z[0]:tr(z[1])}</button>`).join("")}</div>`;
+   R.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a!=null){const z=AREAS[b.dataset.a];ok(q,[z[2],z[3]])}else{const y=a[b.dataset.i];ok(y.n,y.ll)}}};
   $("pG").onclick=sg;$("pQ").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sg()}};$("pP").onchange=e=>{x.purpose=e.target.value};$("pO").onchange=e=>{x.out=e.target.checked};
   if($("pX"))$("pX").onclick=()=>{planEdit=false;draft=null;renderPlan()};
   $("pform").onsubmit=e=>{e.preventDefault();if($("pB").value==="?"){$("pQ").focus();return}if(x.stay!=="own")delete x.base;x.items=gen(x);delete x.demo;S.trip=x;S.intro=false;draft=null;planEdit=false;dayOpen=null;save();renderAll();scrollTo({top:0,behavior:"instant"})};
