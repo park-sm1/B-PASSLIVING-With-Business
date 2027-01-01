@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12150a">
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/icon-180.png">
 <link rel="stylesheet" href="fonts/wanted.css">
@@ -36,6 +37,7 @@
 <main id="main" tabindex="-1">
 <!-- ================= HOME ================= -->
 <section class="view on" id="v-home">
+ <div id="todayV" data-tone="cream"></div>
  <div class="story" id="story" data-tone="dark" data-hd="photo">
   <div class="stage" id="stage">
    <div class="frames" id="frames"><div class="fr"><picture><source media="(max-aspect-ratio:4/5)" srcset="https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=800&amp;q=74 800w, https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=1300&amp;q=74 1300w" sizes="100vw"><img src="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=74" srcset="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1200&amp;q=74 1200w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=74 1800w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=2600&amp;q=74 2600w" sizes="100vw" alt="" fetchpriority="high"></picture></div></div>
@@ -46,15 +48,12 @@
  <div class="say" data-tone="dark"><div class="wrap"><p id="say"></p></div></div>
  <div class="grow" data-tone="dark"><div class="gi"><img src="https://images.unsplash.com/photo-1796657242614-1d821cb59051?auto=format&amp;fit=crop&amp;w=1800&amp;q=74" srcset="https://images.unsplash.com/photo-1796657242614-1d821cb59051?auto=format&amp;fit=crop&amp;w=1000&amp;q=74 1000w, https://images.unsplash.com/photo-1796657242614-1d821cb59051?auto=format&amp;fit=crop&amp;w=1800&amp;q=74 1800w, https://images.unsplash.com/photo-1796657242614-1d821cb59051?auto=format&amp;fit=crop&amp;w=2600&amp;q=74 2600w" sizes="100vw" alt="" loading="lazy"></div><span class="tag" id="gTag1"></span></div>
 
+ <div class="sec phs" data-tone="dark"><ol class="panels three" id="phases"></ol></div>
+
  <div class="sec" id="sPass" data-tone="dark"><div class="wrap">
-  <div class="sec-head"><h2 id="priceT"></h2><p id="priceP"></p></div>
+  <div class="sec-head"><h2 id="priceT"></h2><p id="priceP"></p><button class="btn line lg" data-go="plan" id="priceB" style="justify-self:start"></button></div>
   <div class="passes" id="homePasses"></div>
   <p class="note" id="priceNote"></p>
- </div></div>
-
- <div class="sec" data-tone="dark"><div class="wrap split">
-  <div class="stick"><div class="sec-head"><h2 id="ptT"></h2><p id="ptP"></p></div><button class="btn lg" data-go="map" id="ptMore"></button></div>
-  <div id="homePlaces"></div>
  </div></div>
 
  <div class="drift" id="drift" data-tone="dark"><div class="drift-in"><h2 id="driftT"></h2><div id="driftP" aria-hidden="true"></div></div></div>
@@ -69,16 +68,16 @@
  </div></div>
 
  <div class="sec" data-tone="cream"><div class="wrap">
-  <div class="sec-head"><h2 id="howT"></h2><p id="howP"></p></div></div>
-  <ol class="panels" id="steps"></ol>
- </div>
-
- <div class="sec" data-tone="cream"><div class="wrap">
   <div class="sec-head"><h2 id="routeT"></h2><p id="routeP"></p></div>
   <div class="routes" id="homeRoutes"></div>
  </div></div>
 
- <div class="sec cta" id="cta" data-tone="cream"><div class="wrap"><h2 id="ctaT"></h2><div class="cta-tx"><p id="ctaP"></p><div class="cta-row"><button class="btn lg" data-go="pass" id="ctaB1"></button><button class="btn lg line" id="ctaB2"></button></div></div><div class="ph"><img src="https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=1800&amp;q=74" srcset="https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=1000&amp;q=74 1000w, https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=1800&amp;q=74 1800w, https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=2600&amp;q=74 2600w" sizes="(max-width:760px) 100vw, 46vw" alt="" loading="lazy"></div></div></div>
+ <div class="sec" data-tone="cream"><div class="wrap split">
+  <div class="stick"><div class="sec-head"><h2 id="ptT"></h2><p id="ptP"></p></div><button class="btn lg" data-go="map" id="ptMore"></button></div>
+  <div id="homePlaces"></div>
+ </div></div>
+
+ <div class="sec cta" id="cta" data-tone="cream"><div class="wrap"><h2 id="ctaT"></h2><div class="cta-tx"><p id="ctaP"></p><div class="cta-row"><button class="btn lg" data-go="plan" id="ctaB1"></button><button class="btn lg line" id="ctaB2"></button></div></div><div class="ph"><img src="https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=1800&amp;q=74" srcset="https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=1000&amp;q=74 1000w, https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=1800&amp;q=74 1800w, https://images.unsplash.com/photo-1702741274890-5160282e53bb?auto=format&amp;fit=crop&amp;w=2600&amp;q=74 2600w" sizes="(max-width:760px) 100vw, 46vw" alt="" loading="lazy"></div></div></div>
 </section>
 <!-- ================= PASS ================= -->
 <section class="view" id="v-pass">
@@ -119,10 +118,17 @@
  </div>
 </section>
 
-<!-- ================= PICKS ================= -->
-<section class="view" id="v-picks">
- <div class="wrap phead"><h1 id="pkH"></h1><p id="pkHP"></p></div>
- <div class="wrap sec" style="padding-top:24px"><div class="routes" id="routes"></div><p class="note" style="margin-top:16px" id="pkNote"></p></div>
+<!-- ================= PLAN ================= -->
+<section class="view" id="v-plan">
+ <div class="wrap phead"><h1 id="planH"></h1><p id="planP"></p></div>
+ <div class="wrap sec" style="padding-top:clamp(36px,4vw,64px)"><div class="pgrid"><div id="planBody"></div><div id="planSide"></div></div></div>
+ <div class="wrap sec" style="padding-top:0"><h2 class="blockt" id="rtH"></h2><div class="routes" id="routes"></div><p class="note" style="margin-top:16px" id="pkNote"></p></div>
+</section>
+
+<!-- ================= COST ================= -->
+<section class="view" id="v-cost">
+ <div class="wrap phead"><h1 id="costH"></h1><p id="costP"></p></div>
+ <div class="wrap sec" style="padding-top:clamp(36px,4vw,64px)"><div class="cgrid"><div id="costForm"></div><div id="costList"></div></div></div>
 </section>
 
 <!-- ================= MY ================= -->
@@ -150,11 +156,13 @@
 
 <nav class="bottom" id="bnav"></nav>
 <div class="modal" id="modal" data-lenis-prevent role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="print"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/kakao-map.js"></script>
+<script src="js/text-trip.js"></script>
 <script>
 {
 /* ================= LANGUAGES ================= */
@@ -247,6 +255,7 @@ terms:"이용약관|Terms|利用規約|使用条款|使用條款|Điều khoản
 privacy:"개인정보처리방침|Privacy|プライバシー|隐私政策|隱私權政策|Quyền riêng tư|ความเป็นส่วนตัว|Privasi|Privacy|Privacidad|Confidentialité|Datenschutz|Конфиденциальность|الخصوصية|गोपनीयता|Нууцлал",
 refund:"환불 정책|Refunds|返金|退款|退款|Hoàn tiền|การคืนเงิน|Pengembalian dana|Refund|Reembolsos|Remboursements|Erstattung|Возврат|الاسترداد|रिफ़ंड|Буцаалт"
 };
+Object.assign(D,window.TT);
 const LI=Object.fromEntries(LANGS.map((l,i)=>[l[0],i]));
 let lang="ko";
 const t=k=>{const a=(D[k]||"").split("|");return a[LI[lang]]||a[1]||a[0]||k};
@@ -317,7 +326,7 @@ const PURP=[["biz",{ko:"출장·미팅",en:"Business trip"}],["mice",{ko:"MICE·
 
 /* ================= STATE ================= */
 const KEY="bpass-living-v3";
-const blank=()=>({users:{},user:null,pass:null,vouchers:null,hist:[],orders:[],inq:[]});
+const blank=()=>({users:{},user:null,pass:null,vouchers:null,hist:[],orders:[],inq:[],trip:null,exp:[],intro:false});
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
 try{const l=localStorage.getItem(KEY+"-lang");if(l&&LI[l]!=null)lang=l}catch(e){}
@@ -345,10 +354,11 @@ let tt;function toast(m){const el=$("toast");el.textContent=m;el.classList.add("
 async function copy(x){try{await navigator.clipboard.writeText(x);toast(K("복사했어요","Copied"))}catch(e){toast(K("복사할 수 없어요. 직접 선택해 복사해 주세요.","Copy failed. Select it manually."))}}
 
 /* ================= ROUTING ================= */
-const VIEWS=["home","pass","map","picks","my"];const NAVV=["home","pass","map","picks","my"];
-const NAVIC={home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",pass:"M3 5h18v14H3zM3 10h18M7 15h4",map:"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",picks:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",my:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"};
+const VIEWS=["home","plan","map","cost","pass","my"],NAVV=VIEWS,BNAV=["home","plan","map","cost","my"];
+const NAVIC={plan:"M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8",cost:"M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9.5 8.5h5M9.5 12.5h5",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",pass:"M3 5h18v14H3zM3 10h18M7 15h4",map:"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",picks:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",my:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"};
 let cur=null;
 function go(v,keepScroll){
+ if(v==="picks")v="plan";
  if(!VIEWS.includes(v))v="home";
  if(v!==cur){cur=v;document.querySelectorAll("main .view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.body.classList.toggle("home",v==="home");if(!keepScroll)window.scrollTo({top:0,behavior:"instant"});if(smooth&&!keepScroll)smooth.scrollTo(0,{immediate:true,force:true});if(v==="home"){goal=0;curS=targetS();velS=0;lastS=-1}tone();kick()}
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===v));
@@ -356,7 +366,7 @@ function go(v,keepScroll){
  if(v==="map")setTimeout(initMap,30);
 }
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();close();if(g.hasAttribute("data-top")&&cur==="home")scrollTo({top:0,behavior:rm?"instant":"smooth"});go(g.dataset.go)}});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==cur)go(h)});
+window.addEventListener("hashchange",()=>{const h=readHash();if(VIEWS.includes(h)&&h!==cur)go(h)});
 
 /* ================= 부산의 하루 (스크롤) ================= */
 const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -365,9 +375,8 @@ const story=$("story"),stage=$("stage"),N=DAY.length;
 $("frames").insertAdjacentHTML("beforeend",DAY.map(d=>`<div class="fr">${pic(d[2],"100vw",[900,1800,2600]).replace('loading="lazy" ',"").replace('alt=""',`alt="" style="object-position:${d[3]}"`)}</div>`).join(""));
 const FR=[...document.querySelectorAll("#frames .fr")].map(e=>[e,e.querySelector("img")]);
 function renderStory(){
- const a=isActive(),f=c=>FEATS.find(x=>x.c===c);
- const st=!S.user?"":`<div id="homeStatus"><div><b>${a?S.pass.name:KV(`${uname()}님의 패스`,"{0}'s pass",esc(uname()))}</b><span>${a?KV(`${Math.ceil((S.pass.exp-Date.now())/86400000)}일 남음 · ${fmtD(S.pass.exp)} 만료`,"{0} days left · expires {1}",Math.ceil((S.pass.exp-Date.now())/86400000),fmtD(S.pass.exp)):S.pass?K("이용 기간이 끝났어요","Your pass has expired"):K("아직 구매한 패스가 없어요","No pass yet")}</span></div><button class="btn lg" data-go="pass">${a?K("패스 열기","Open pass"):t("cta_pass")}</button></div>`;
- $("caps").innerHTML=`<div class="cap hero" data-k="0"><div><h1 class="sign" lang="en" dir="ltr"><span>Work &amp; Stay</span><span>in Busan</span></h1><p class="lead">${t("h4p")}</p><p>${t("h1p")}</p></div>${st||`<div class="cta-row"><button class="btn lg" data-go="pass">${t("cta_pass")}</button><button class="btn lg glass" data-demo>${t("demo")}</button></div>`}</div>`
+ const f=c=>FEATS.find(x=>x.c===c);
+ $("caps").innerHTML=`<div class="cap hero" data-k="0"><div><h1 class="sign" lang="en" dir="ltr"><span>Work &amp; Stay</span><span>in Busan</span></h1><p class="lead">${t("hl")}</p><p>${t("hp")}</p></div><div class="cta-row"><button class="btn lg" data-go="plan">${t("mk")}</button><button class="btn lg glass" data-demo>${t("demo")}</button></div></div>`
  +DAY.map((x,i)=>`<div class="cap" data-k="${i+1}"><span class="time">${x[0]}</span><div class="tx"><h2>${t(x[1])}</h2><p>${L(f(x[1]).d)}</p><span class="gets">${t(f(x[1]).b)}</span></div></div>`).join("");
  lastS=-1;kick();
 }
@@ -390,7 +399,7 @@ function placeStory(s){
 let SAY=[];
 function renderSay(){
  SAY=[];
- sayOne("say",K("택시, 업무 공간, 운동, 카페와 맛집까지. 부산에 머무는 동안 매일 필요한 것을 한 장의 패스로 이었어요.","Taxi, workspace, workouts, cafés and food — everything you need daily in Busan, on one pass."));
+ sayOne("say",t("sayA"));
  sayOne("say2",K("기존 도시 관광 패스는 교통과 관광지 입장 중심이에요. B·PASS Living은 머무는 동안의 생활을 연결해요.","Tourist passes focus on transit and attractions. B·PASS Living connects daily life while you stay."));
  const A=i=>ko()?AREAS[i][0]:tr(AREAS[i][1]);$("gTag1").textContent=A(2);$("gTag2").textContent=A(0);
 }
@@ -529,9 +538,12 @@ function demoLogin(){
   {ts:now-30*H,txt:K("위워크 BIFC · 워크스페이스 4시간권","WeWork BIFC · Workspace 4h"),amt:0},
   {ts:start+2*H,txt:K("카카오T 핀번호 등록","Kakao T PIN registered"),amt:0},
   {ts:start,txt:K("패스 구매 · Living Week","Pass purchase · Living Week"),amt:-99000}];
+ if(!S.trip){const x={...DEF(),start:dstr(new Date(start)),days:7,purpose:"work",work:2,gym:2,demo:1};x.items=gen(x);x.items.forEach(i=>{if(i.d<3)i.done=true});S.trip=x}
+ if(!S.exp.length)S.exp=[{id:uid(),d:dstr(new Date(start)),cat:"c1",amt:59800,memo:"KTX",demo:1},{id:uid(),d:dstr(new Date(start)),cat:"c2",amt:128000,memo:K("신라스테이 해운대","Shilla Stay Haeundae"),demo:1}];
+ S.intro=false;go("home");
  save();close();renderAll();afterAuth();toast(K("데모 계정으로 로그인했어요","Signed in with the demo account"));
 }
-function logout(){S.user=null;save();renderAll();go("home");toast(K("로그아웃했어요","Logged out"))}
+function logout(){if(S.user&&S.user.demo){if(S.trip&&S.trip.demo)S.trip=null;S.exp=S.exp.filter(x=>!x.demo);S.pass=S.vouchers=null;S.hist=[];S.orders=[]}S.user=null;save();renderAll();go("home");toast(K("로그아웃했어요","Logged out"))}
 function afterAuth(){}
 
 /* ================= PURCHASE ================= */
@@ -583,7 +595,7 @@ function placeSheet(p){
  if(!a&&p.v)act=`<p class="note" style="margin-bottom:10px">${K("패스를 구매하면 혜택을 쓸 수 있어요","Buy a pass to use this benefit")}</p><button class="btn full" data-go="pass">${t("cta_pass")}</button>`;
  open(pname(p),`<p style="color:var(--sub);margin-bottom:14px">${L(p.d)}</p>
  <dl class="kv" style="margin-bottom:16px"><dt>${K("지역","Area")}</dt><dd>${parea(p)}</dd><dt>${K("분류","Type")}</dt><dd>${t(p.cat)}</dd><dt>${K("혜택","Benefit")}</dt><dd style="color:var(--coral)">${L(p.bn)}</dd></dl>
- <p class="note" style="margin-bottom:16px">${K("운영 시간과 제휴 조건은 방문 전 제휴처에 확인해 주세요.","Check hours and terms with the partner before visiting.")}</p>${p.ll?`<div class="grid g2" style="gap:10px;margin-bottom:10px"><a class="btn line full" href="${kmapLink(pname(p),p.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn line full" href="${krouteLink(pname(p),p.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`:""}${act}`);
+ <p class="note" style="margin-bottom:16px">${K("운영 시간과 제휴 조건은 방문 전 제휴처에 확인해 주세요.","Check hours and terms with the partner before visiting.")}</p>${p.ll?addBtn({p:p.id}):""}${p.ll?`<div class="grid g2" style="gap:10px;margin-bottom:10px"><a class="btn line full" href="${kmapLink(pname(p),p.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn line full" href="${krouteLink(pname(p),p.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`:""}${act}`);
  if($("useV"))$("useV").onclick=()=>{S.vouchers[p.v].used++;S.hist.unshift({ts:Date.now(),txt:pname(p)+" · "+(p.v==="work"?t("i_work"):t("i_gym")),amt:0});save();renderAll();close();toast(K("바우처를 사용했어요","Voucher used"))};
  if($("useF"))$("useF").onclick=()=>fbSheet(p);
  if($("toPin"))$("toPin").onclick=()=>{close();myTab="voucher";go("my");renderMy()};
@@ -722,13 +734,180 @@ function paintReal(items,title,err){
  clearReal();if(!map||!items.length)return;
  realLayer=GL.layerGroup(items.map(x=>GL.circleMarker(x.ll,{radius:8,color:"#fff",weight:3,fillColor:"#12150a",fillOpacity:1}).bindTooltip(esc(x.n),{direction:"top"}).on("click",()=>realSheet(x)))).addTo(map);
 }
+function addBtn(a){return `<button class="btn full" data-plus='${esc(JSON.stringify(a))}' style="margin-bottom:10px">${t("add")}</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-plus]");if(!b)return;const a=JSON.parse(b.dataset.plus);if(!S.trip){const x={...DEF(),stay:F.stay};x.items=gen(x);S.trip=x;S.intro=false;save()}const k=Math.round((dadd(dstr(new Date()),0)-dadd(S.trip.start,0))/864e5)+1;itSheet(null,clampN(k,1,S.trip.days),a)});
 function realSheet(x){
  const a=osmAddr(x.g),h=x.g.opening_hours;
  open(esc(x.n),`<dl class="kv" style="margin-bottom:16px">${x.k==="spot"?"":`<dt>${K("분류","Type")}</dt><dd>${t(x.k)}</dd>`}${a?`<dt>${t("addr")}</dt><dd>${esc(a)}</dd>`:""}${h?`<dt>${t("hours")}</dt><dd>${esc(h)}</dd>`:""}${x.g.phone?`<dt>${K("전화","Phone")}</dt><dd><a href="tel:${esc(x.g.phone)}">${esc(x.g.phone)}</a></dd>`:""}<dt>${t("near")}</dt><dd>${distTxt(x.d)} · ${walkTxt(x.d)}</dd></dl>
  <p class="note" style="margin-bottom:16px">${x.url?"":t("osmCv")}</p>
- <div class="grid g2" style="gap:10px"><a class="btn line full" href="${x.url||kmapLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn full" href="${krouteLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`);
+ ${addBtn({tt:x.n.slice(0,60),ll:x.ll})}<div class="grid g2" style="gap:10px"><a class="btn line full" href="${x.url||kmapLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn line full" href="${krouteLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-real]");if(!b)return;const x=(SRES&&SRES.items||[]).concat(REAL).find(y=>y.id===b.dataset.real);if(x){if(map){const f=()=>map.setView(x.ll,17);if(map._animatingZoom)map.once("zoomend",f);else f()}realSheet(x)}});
+
+/* ================= 일정 · 오늘 · 경비 ================= */
+const tf=(k,...v)=>t(k).replace(/\{(\d)\}/g,(m,i)=>v[+i]);
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dadd=(s,n)=>{const a=s.split("-");return new Date(+a[0],a[1]-1,+a[2]+n)};
+const dshow=d=>new Intl.DateTimeFormat(HTMLLANG[lang]||lang,{month:"long",day:"numeric",weekday:"short"}).format(d);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const CATS=["c1","c2","c3","c4","c5"],STEP={work:[0,7],gym:[0,7],days:[1,10]};
+const nextMon=()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return dstr(d)};
+const DEF=()=>({start:nextMon(),days:3,stay:"shilla",purpose:"biz",work:1,gym:1,meal:30000,out:true,pw:19000,pg:20000,city:false,items:[]});
+const baseOf=tr=>STAYS.find(s=>s.id===tr.stay)||STAYS[0];
+const stayName=s=>ko()?s.name:tr(s.en);
+const itTitle=i=>i.p&&P(i.p)?pname(P(i.p)):i.k?t(i.k):i.tt||"";
+const byTime=(a,b)=>a.d-b.d||a.tm.localeCompare(b.tm);
+let draft=null,planEdit=false,dayOpen=null;
+
+/* 초안 만들기: 미팅을 먼저 놓고 남는 시간에 업무·운동·식사를 넣는다 */
+function gen(x){
+ const n=x.days,used=new Set(),it=[],base=baseOf(x).ll,off=d=>[0,6].includes(dadd(x.start,d-1).getDay());
+ const put=(d,tm,o)=>{const k=d+tm;if(d<1||d>n||used.has(k))return false;used.add(k);it.push({id:uid(),d,tm,...o});return true};
+ const wk=a=>{const f=a.filter(q=>!off(q[0]));return f.concat(a.filter(q=>off(q[0])))};
+ put(1,"11:00",{k:"arr"});put(n,n>1?"16:00":"20:00",{k:"lv"});
+ const mid=[];for(let d=2;d<n;d++)mid.push(d);
+ if(x.purpose!=="work"){let m=n>2?2:1;for(const q of [[1,"14:00"],...mid.map(d=>[d,"10:00"])])if(m>0&&!off(q[0])&&put(q[0],q[1],{k:"mt"}))m--}
+ const near=(c,at)=>PLACES.filter(p=>p.cat===c&&p.ll).sort((a,b)=>hav(at||base,a.ll)-hav(at||base,b.ll));
+ const wp=near("work")[0];let w=x.work;for(const q of wk([...mid.map(d=>[d,"14:00"]),[1,"16:00"],[n,"10:00"],...mid.map(d=>[d,"10:00"])]))if(w>0&&put(q[0],q[1],{p:wp.id}))w--;
+ const gp=near("gym")[0],gs=n>1?[...mid.filter((_,i)=>i%2===0),...mid.filter((_,i)=>i%2),n].map(d=>[d,"07:30"]).concat([[1,"18:00"]]):[[1,"09:00"]];let g=x.gym;for(const q of gs)if(g>0&&put(q[0],q[1],{p:gp.id}))g--;
+ /* 저녁은 그날 마지막으로 있던 곳에서 가깝고 아직 안 간 곳으로. 국제시장은 낮에 여는 곳이라 점심에만 */
+ if(x.meal>0){const ate={};for(let d=1;d<=Math.max(1,n-1);d++){const last=it.filter(i=>i.d===d&&i.p&&i.tm<"19:00"&&i.tm>"08:00").sort(byTime).pop(),at=last?P(last.p).ll:base;
+   const f=near("food",at).filter(p=>p.id!=="gukje").sort((a,b)=>hav(at,a.ll)+(ate[a.id]||0)*9-hav(at,b.ll)-(ate[b.id]||0)*9)[0];if(put(d,n>1?"19:00":"17:30",{p:f.id}))ate[f.id]=(ate[f.id]||0)+1}
+  for(const d of mid){const nx=it.find(i=>i.d===d&&i.tm==="14:00"&&i.p);put(d,"12:30",{p:nx&&d===mid[0]?"gukje":"cafe051"});if(d>3)break}}
+ return it.sort(byTime);
+}
+const RP={r1:[3,"bexco",[[1,"11:00",,"arr"],[1,"15:00","cafe051"],[2,"07:30","gymbox"],[2,"10:00","wework"],[2,"19:00","amso"],[3,"16:00",,"lv"]]],r2:[7,"shilla",[[1,"15:00","shilla"],[2,"10:00","wework"],[2,"12:30","cafe051"],[3,"07:30","gymbox"],[4,"19:00","jagalchi"],[5,"10:00","wework"],[6,"07:30","gymbox"],[6,"19:00","amso"],[7,"16:00",,"lv"]]],r3:[1,"station",[[1,"15:00","gukje"],[1,"17:00","jagalchi"],[1,"19:00","bupyeong"]]]};
+function useRoute(id){const r=RP[id];if(!r)return;const it=r[2].map(a=>({id:uid(),d:a[0],tm:a[1],...(a[2]?{p:a[2]}:{k:a[3]})}));
+ const cnt=v=>it.filter(i=>i.p&&P(i.p).v===v).length;S.trip={...DEF(),days:r[0],stay:r[1],purpose:id==="r1"?"biz":"work",work:cnt("work"),gym:cnt("gym"),items:it};S.intro=false;save();planEdit=false;dayOpen=null;renderAll();go("plan");scrollTo({top:0,behavior:"instant"})}
+
+/* 이득 계산: 같은 일정을 패스 없이 / 3일권 / 7일권으로 다닐 때 */
+const cityOk=x=>!!x.out&&x.days>=4;
+function calc(x){
+ const pw=cityOk(x)&&x.city?0:x.pw,eat=x.meal*x.days;
+ const r=[{id:"",n:t("np"),c:x.work*pw+x.gym*x.pg+eat}].concat(PASSES.map(p=>({id:p.id,n:p.name,c:p.price+Math.max(0,x.work-p.v.work)*pw+Math.max(0,x.gym-p.v.gym)*x.pg+eat-Math.round(x.meal*.2)*Math.min(x.days,p.days)})));
+ const best=r.reduce((a,b)=>b.c<a.c?b:a),next=best.id?r[0]:r.slice(1).reduce((a,b)=>b.c<a.c?b:a);
+ return {r,best,gap:next.c-best.c};
+}
+function calcHtml(x){
+ const c=calc(x),mx=Math.max(...c.r.map(a=>a.c))||1;
+ return `<h2>${t("wq")}</h2><p class="verdict">${c.best.id?tf("vY",c.best.n,won(c.gap)):tf("vN",won(c.gap))}</p>
+ <ul class="cmpl">${c.r.map(a=>`<li class="${a===c.best?"best":""}"><span>${a.n}</span><i style="--p:${(a.c/mx*100).toFixed(1)}%"></i><b>${won(a.c)}</b></li>`).join("")}</ul>
+ <div class="pf"><label>${t("uw")}<input type="number" inputmode="numeric" min="0" step="1000" data-cf="pw" value="${x.pw}" ${cityOk(x)&&x.city?"disabled":""}></label><label>${t("ug")}<input type="number" inputmode="numeric" min="0" step="1000" data-cf="pg" value="${x.pg}"></label><label>${t("ml")}<input type="number" inputmode="numeric" min="0" step="1000" data-cf="meal" value="${x.meal}"></label></div>
+ <p class="note">${t("wqP")}</p>
+ ${c.best.id?`<div class="cta-row"><button class="btn" data-pb="${c.best.id}">${c.best.n} · ${won(PASSES.find(p=>p.id===c.best.id).price)}</button><button class="btn line" data-go="pass">${t("cta_pass")}</button></div>`:""}`;
+}
+const cityHtml=()=>`<h2>${t("cityT")}</h2><p>${t("cityP")}</p><a class="btn line" href="https://www.busaness.com/" target="_blank" rel="noopener">${t("cityB")}</a><label class="check"><input type="checkbox" id="cityK" ${S.trip.city?"checked":""}><span>${t("cityC")}</span></label>`;
+
+/* 일정 한 줄 */
+function itRow(i,chk){
+ const p=i.p&&P(i.p),s=S.trip&&baseOf(S.trip),q=p?p.ll:i.ll,d=q&&s&&!(p&&p.id===s.id)?distTxt(hav(s.ll,q)):"";
+ return `<li class="it${i.done?" done":""}">${chk?`<button class="ck" data-ck="${i.id}" role="checkbox" aria-checked="${!!i.done}" aria-label="${esc(itTitle(i))}"></button>`:""}<button class="itb" data-it="${i.id}"><time>${i.tm}</time><span><b>${esc(itTitle(i))}</b>${p||d?`<small>${[p&&t(p.cat),p&&parea(p),d&&tf("from",d)].filter(Boolean).join(", ")}</small>`:""}</span></button></li>`;
+}
+function renderPlan(){
+ $("planH").textContent=t("plan");$("planP").textContent=t("planP");$("rtH").textContent=t("picks");
+ const T=S.trip,form=!T||planEdit,x=draft||(draft={...(T||DEF())});
+ if(form){
+  const stp=(k,l)=>`<div class="fld"><span>${l}</span><div class="stp"><button type="button" data-st="${k},-1" aria-label="${l} -1">−</button><output>${x[k]}</output><button type="button" data-st="${k},1" aria-label="${l} +1">+</button></div></div>`;
+  $("planBody").innerHTML=`<form class="pform" id="pform"><div class="fld"><label for="pS">${t("st")}</label><input type="date" id="pS" value="${x.start}" required></div>${stp("days",t("dn"))}
+  <div class="fld"><label for="pB">${K("기준 숙소","Your stay")}</label><select id="pB">${STAYS.map(s=>`<option value="${s.id}" ${s.id===x.stay?"selected":""}>${stayName(s)}</option>`).join("")}</select></div>
+  <div class="fld"><label for="pP">${K("방문 목적","Purpose")}</label><select id="pP">${PURP.slice(0,3).map(p=>`<option value="${p[0]}" ${p[0]===x.purpose?"selected":""}>${L(p[1])}</option>`).join("")}</select></div>
+  ${stp("work",t("wk"))}${stp("gym",t("gm"))}
+  <label class="check wide"><input type="checkbox" id="pO" ${x.out?"checked":""}><span>${t("out")}</span></label>
+  <div class="cta-row wide"><button class="btn lg">${t("gen")}</button>${T?`<button type="button" class="btn lg line" id="pX">${K("취소","Cancel")}</button>`:""}</div></form>`;
+  $("planSide").innerHTML=`<div class="pph">${pic("1672671187899-a10f547341f1","40vw",[600,1000,1500])}</div>`;
+  $("pS").onchange=e=>{x.start=e.target.value||x.start};$("pB").onchange=e=>{x.stay=e.target.value};$("pP").onchange=e=>{x.purpose=e.target.value};$("pO").onchange=e=>{x.out=e.target.checked};
+  if($("pX"))$("pX").onclick=()=>{planEdit=false;draft=null;renderPlan()};
+  $("pform").onsubmit=e=>{e.preventDefault();x.items=gen(x);delete x.demo;S.trip=x;S.intro=false;draft=null;planEdit=false;dayOpen=null;save();renderAll();scrollTo({top:0,behavior:"instant"})};
+  return;
+ }
+ draft=null;F.stay=T.stay;let h="";
+ for(let d=1;d<=T.days;d++){const a=T.items.filter(i=>i.d===d).sort(byTime);h+=`<section class="pday"><header><h2>${tf("dayN",d)}</h2><span>${dshow(dadd(T.start,d-1))}</span><button class="btn line sm" data-add="${d}">${t("add")}</button></header>${a.length?`<ol class="its">${a.map(i=>itRow(i)).join("")}</ol>`:`<p class="note">${t("noT")}</p>`}</section>`}
+ $("planBody").innerHTML=`<div class="pbar"><p><b>${stayName(baseOf(T))}</b><span>${dshow(dadd(T.start,0))} – ${dshow(dadd(T.start,T.days-1))}</span></p><div class="cta-row"><button class="btn sm" id="pI">${t("ics")}</button><button class="btn sm line" id="pL">${t("shr")}</button><button class="btn sm line" id="pR">${t("rst")}</button></div></div>${h}`;
+ $("planSide").innerHTML=`${cityOk(T)?`<section class="pane city">${cityHtml()}</section>`:""}<section class="pane" id="calc">${calcHtml(T)}</section>`;
+ if($("cityK"))$("cityK").onchange=e=>{T.city=e.target.checked;save();$("calc").innerHTML=calcHtml(T)};$("pI").onclick=ics;$("pL").onclick=()=>copy(location.origin+location.pathname+"#plan?t="+pack(T));$("pR").onclick=()=>{planEdit=true;draft={...T};renderPlan()};
+}
+document.addEventListener("click",e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(b=q("[data-st]")){const[k,n]=b.dataset.st.split(","),r=STEP[k];draft[k]=clampN(draft[k]+ +n,r[0],r[1]);b.parentNode.querySelector("output").textContent=draft[k]}
+ if(b=q("[data-it]"))itSheet(S.trip.items.find(i=>i.id===b.dataset.it));
+ if(b=q("[data-add]"))itSheet(null,+b.dataset.add);
+ if(b=q("[data-ck]")){const i=S.trip.items.find(i=>i.id===b.dataset.ck);i.done=!i.done;save();renderToday()}
+ if(b=q("[data-day]")){dayOpen=+b.dataset.day;renderToday()}
+ if(b=q("[data-use]"))useRoute(b.dataset.use);
+ if(b=q("[data-xd]")){S.exp=S.exp.filter(x=>x.id!==b.dataset.xd);save();renderCost();renderToday()}
+ if(b=q("[data-xi]")){const x=S.exp.find(x=>x.id===b.dataset.xi);if(x)open(esc(x.memo||t(x.cat)),`<img src="${x.img}" alt="${t("ph")}" style="width:100%;display:block;border-radius:4px">`)}
+ if(q("[data-show]"))showPass();
+});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.cf;if(k&&S.trip){S.trip[k]=Math.max(0,Math.min(1e6,Math.round(+e.target.value||0)));save();$("calc").innerHTML=calcHtml(S.trip)}});
+function itSheet(i,day,pre){
+ const n=!i,T=S.trip,x=i||{d:day,tm:"14:00",tt:"",...pre},p=x.p&&P(x.p),g=p?[pname(p),p.ll]:x.ll?[x.tt,x.ll]:null;
+ open(n?t("add"):esc(itTitle(x)),`<form id="itF"><div class="field"><label for="iP">${t("pl")}</label><select id="iP"><option value="">${t("own")}</option>${PLACES.filter(q=>q.ll).map(q=>`<option value="${q.id}" ${q.id===x.p?"selected":""}>${pname(q)}, ${parea(q)}</option>`).join("")}</select></div>
+ <div class="field" id="iTw"><label for="iT">${t("tt")}</label><input id="iT" maxlength="60" value="${esc(p?"":itTitle(x))}"></div>
+ <div class="two"><div class="field"><label for="iD">${t("dt")}</label><select id="iD">${Array.from({length:T.days},(_,k)=>`<option value="${k+1}" ${k+1===x.d?"selected":""}>${tf("dayN",k+1)}, ${dshow(dadd(T.start,k))}</option>`).join("")}</select></div><div class="field"><label for="iM">${t("tm")}</label><input id="iM" type="time" value="${x.tm}" required></div></div>
+ ${g&&g[1]?`<div class="two" style="margin-bottom:10px"><a class="btn line full" href="${kmapLink(...g)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn line full" href="${krouteLink(...g)}" target="_blank" rel="noopener">${t("route")}</a></div>`:""}
+ <button class="btn full">${t("sv")}</button>${n?"":`<button type="button" class="btn line full" id="iX" style="margin-top:8px">${t("del")}</button>`}</form>`);
+ const tg=()=>{$("iTw").hidden=!!$("iP").value;$("iT").required=!$("iP").value};$("iP").onchange=tg;tg();
+ $("itF").onsubmit=e=>{e.preventDefault();const o={id:x.id||uid(),d:+$("iD").value,tm:$("iM").value,done:x.done},v=$("iP").value,s=$("iT").value.trim();if(v)o.p=v;else if(x.k&&s===t(x.k))o.k=x.k;else{o.tt=s;if(x.ll&&s===x.tt)o.ll=x.ll}
+  T.items=T.items.filter(q=>q.id!==o.id).concat(o).sort(byTime);save();close();renderPlan();renderToday();if(pre)toast(tf("dayN",o.d)+" "+o.tm)};
+ if($("iX"))$("iX").onclick=()=>{T.items=T.items.filter(q=>q.id!==x.id);save();close();renderPlan();renderToday()};
+}
+/* 공유 링크: 남이 만든 값이 들어오므로 정해진 모양만 받는다 */
+function pack(T){const a=[1,T.start,T.days,T.stay,T.purpose,T.work,T.gym,T.meal,T.out?1:0,T.items.map(i=>[i.d,i.tm,i.p||"",i.k||"",i.tt||"",...(i.ll?[i.ll]:[])])];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unpack(s){try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));const I=(v,lo,hi)=>clampN(Math.round(+v)||0,lo,hi);
+ if(!/^\d{4}-\d\d-\d\d$/.test(a[1]))return null;const days=I(a[2],1,10);
+ return {...DEF(),start:a[1],days,stay:STAYS.some(s=>s.id===a[3])?a[3]:"shilla",purpose:["biz","mice","work"].includes(a[4])?a[4]:"biz",work:I(a[5],0,7),gym:I(a[6],0,7),meal:I(a[7],0,1e6),out:!!a[8],items:(a[9]||[]).slice(0,80).filter(i=>/^\d\d:\d\d$/.test(i[1])).map(i=>({id:uid(),d:I(i[0],1,days),tm:i[1],...(i[2]&&P(i[2])?{p:i[2]}:["arr","lv","mt"].includes(i[3])?{k:i[3]}:{tt:String(i[4]||"").slice(0,60),...(Array.isArray(i[5])&&i[5].length===2&&i[5].every(v=>typeof v==="number"&&Math.abs(v)<=180)?{ll:i[5]}:{})})}))}}catch(e){return null}}
+function readHash(){const h=location.hash.slice(1),q=h.indexOf("?"),v=q<0?h:h.slice(0,q);
+ if(v==="plan"&&q>0){const m=h.slice(q).match(/[?&]t=([\w-]+)/),x=m&&unpack(m[1]);history.replaceState(null,"","#plan");if(x){const put=()=>{S.trip=x;S.intro=false;planEdit=false;draft=null;dayOpen=null;save();close();renderAll()};if(!S.trip)put();setTimeout(()=>{if(S.trip!==x){open(t("shr"),`<p style="margin-bottom:18px">${t("imp")}</p><div class="two"><button class="btn line" data-close>${K("취소","Cancel")}</button><button class="btn" id="imY">${t("sv")}</button></div>`);$("imY").onclick=put}},60)}}
+ return v}
+function dl(name,type,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function ics(){const T=S.trip,z=d=>d.toISOString().replace(/[-:]|\.\d+/g,""),ie=s=>String(s).replace(/([\\;,])/g,"\\$1").replace(/\n/g,"\\n");
+ const ev=T.items.map(i=>{const D=dstr(dadd(T.start,i.d-1)),a=new Date(D+"T"+i.tm+":00+09:00"),p=i.p&&P(i.p);return ["BEGIN:VEVENT","UID:"+i.id+"@bpass-living","DTSTAMP:"+z(new Date()),"DTSTART:"+z(a),"DTEND:"+z(new Date(+a+36e5)),"SUMMARY:"+ie(itTitle(i)),...(p?["LOCATION:"+ie(pname(p)+", "+parea(p)),"URL:"+kmapLink(pname(p),p.ll)]:i.ll?["URL:"+kmapLink(i.tt,i.ll)]:[]),"END:VEVENT"].join("\r\n")});
+ dl("busan-trip.ics","text/calendar;charset=utf-8",["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BPASS Living//KO",...ev,"END:VCALENDAR"].join("\r\n"))}
+
+/* ---- 오늘 ---- */
+let WX=null,wxAt=0;
+async function weather(){if(Date.now()-wxAt<18e5)return;wxAt=Date.now();try{const j=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude=35.16&longitude=129.13&current=temperature_2m&daily=precipitation_probability_max&forecast_days=1&timezone=Asia%2FSeoul")).json();WX={c:Math.round(j.current.temperature_2m),r:j.daily.precipitation_probability_max[0]};renderToday()}catch(e){}}
+const using=()=>!S.intro&&!!(S.trip||(S.user&&isActive()));
+const expAll=()=>S.exp.concat(S.orders.map(o=>({id:"",ts:o.ts,d:dstr(new Date(o.ts)),cat:"c4",amt:o.amount,memo:o.item,auto:1})),S.hist.filter(h=>h.save).map(h=>({id:"",d:dstr(new Date(h.ts)),cat:"c3",amt:-h.amt,memo:h.txt,auto:1}))).reverse().sort((a,b)=>b.d.localeCompare(a.d));
+const sum=a=>a.reduce((s,x)=>s+x.amt,0);
+function renderToday(){
+ const on=using(),el=$("todayV");$("v-home").classList.toggle("using",on);if(!on){el.innerHTML="";return}
+ weather();const T=S.trip,now=new Date(),a=isActive()&&S.user;let k=0,title=t("today");
+ if(T){k=Math.round((dadd(dstr(now),0)-dadd(T.start,0))/864e5)+1;title=k<1?tf("dL",1-k):k>T.days?t("dE"):tf("dayN",k)}
+ const d=T&&(dayOpen&&dayOpen<=T.days?dayOpen:clampN(k,1,T.days)),its=T?T.items.filter(i=>i.d===d).sort(byTime):[];
+ el.innerHTML=`<div class="wrap"><div class="td-h"><h1>${title}</h1><p>${dshow(now)}${WX?`<span>${K("부산","Busan")} ${WX.c}°, ${tf("rain",WX.r)}</span>`:""}</p></div>
+ <div class="td-g"><div>${T?`<div class="dtabs" role="tablist">${Array.from({length:T.days},(_,i)=>`<button role="tab" aria-selected="${i+1===d}" data-day="${i+1}">${tf("dayN",i+1)}</button>`).join("")}</div>${its.length?`<ol class="its big">${its.map(i=>itRow(i,1)).join("")}</ol>`:`<p class="note" style="padding:26px 0">${t("noT")}</p>`}<div class="cta-row"><button class="btn line" data-add="${d}">${t("add")}</button><button class="btn line" data-go="plan">${t("plan")}</button></div>`:`<p class="td-e">${t("planP")}</p><button class="btn lg" data-go="plan">${t("mk")}</button>`}</div>
+ <div class="td-s">${a?`<section class="tpane dark" id="homeStatus"><h2>${S.pass.name}</h2><p>${t("remaining")} ${remainTxt()}</p><dl><div><dt>${t("work")}</dt><dd>${S.vouchers.work.total-S.vouchers.work.used}</dd></div><div><dt>${t("gym")}</dt><dd>${S.vouchers.gym.total-S.vouchers.gym.used}</dd></div></dl><button class="btn full lg" data-show>${t("showP")}</button></section>`:T?`<section class="tpane"><h2>${t("wq")}</h2><p>${(c=>c.best.id?tf("vY",c.best.n,won(c.gap)):tf("vN",won(c.gap)))(calc(T))}</p><button class="btn line" data-go="plan">${t("detail")}</button></section>`:""}
+ <section class="tpane tan"><h2>${t("cost")}</h2><p class="sumv">${won(sum(expAll()))}</p>${expForm("q")}<button class="btn line full" data-go="cost">${t("detail")}</button></section></div></div>
+ <button class="introb" id="introB">${t("intro")}</button></div>`;
+ $("introB").onclick=()=>{S.intro=true;save();renderToday();scrollTo({top:0,behavior:"instant"});lastS=-1;tone();kick()};bindExp("q");
+}
+function showPass(){if(!isActive())return;open(S.pass.name,`<div class="bigqr"><canvas id="qrB" aria-label="QR"></canvas></div><dl class="kv"><dt>PASS ID</dt><dd>${S.pass.id}</dd><dt>${t("expires")}</dt><dd>${fmtD(S.pass.exp)}</dd></dl><p class="note" style="margin-top:14px">${t("show_staff")}, ${K("시연용 코드","Demo code")}</p>`);drawQR($("qrB"),S.pass.id)}
+
+/* ---- 경비 ---- */
+function expForm(k){const q=k==="q";return `<form class="xf ${q?"q":""}" id="xf${k}"><label>${t("amt")}<input id="xa${k}" type="text" inputmode="numeric" autocomplete="off" required placeholder="12,000"></label><label>${K("분류","Type")}<select id="xc${k}">${CATS.map(c=>`<option value="${c}" ${c==="c3"?"selected":""}>${t(c)}</option>`).join("")}</select></label>${q?"":`<label class="wide">${t("memo")}<input id="xm${k}" maxlength="60" autocomplete="off"></label><label>${t("dt")}<input id="xd${k}" type="date" value="${dstr(new Date())}" required></label><div class="file"><span>${t("ph")}</span><label for="xp${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4zM12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/></svg><em id="xn${k}"></em></label><input id="xp${k}" type="file" accept="image/*" aria-label="${t("ph")}"></div>`}<button class="btn ${q?"":"lg"} wide">${t("rec")}</button></form>`}
+function bindExp(k){const f=$("xf"+k);if(!f)return;const A=$("xa"+k);A.oninput=()=>{const n=A.value.replace(/\D/g,"").slice(0,9);A.value=n?(+n).toLocaleString("ko-KR"):""};
+ if($("xp"+k))$("xp"+k).onchange=e=>{$("xn"+k).textContent=e.target.files[0]?e.target.files[0].name:""};
+ f.onsubmit=async e=>{e.preventDefault();const amt=+A.value.replace(/\D/g,"");if(!amt){A.focus();return}const x={id:uid(),d:$("xd"+k)?$("xd"+k).value:dstr(new Date()),cat:$("xc"+k).value,amt,memo:$("xm"+k)?$("xm"+k).value.trim():""};const fl=$("xp"+k)&&$("xp"+k).files[0];if(fl)x.img=await shrink(fl);
+  S.exp.push(x);let m=t(x.cat)+" "+won(amt);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(er){delete x.img;save();m=t("full")}renderCost();renderToday();toast(m)}}
+const shrink=f=>new Promise(ok=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.62))};i.onerror=()=>{URL.revokeObjectURL(u);ok(undefined)};i.src=u});
+function renderCost(){
+ const a=expAll(),by=CATS.map(c=>[c,sum(a.filter(x=>x.cat===c))]),tot=sum(a);
+ $("costH").textContent=t("cost");$("costP").textContent=t("costP");
+ $("costForm").innerHTML=expForm("f");bindExp("f");
+ $("costList").innerHTML=a.length?`<div class="ctot"><span>${t("tot")}</span><b>${won(tot)}</b></div><ul class="cby">${by.filter(x=>x[1]).map(x=>`<li><span>${t(x[0])}</span><i style="--p:${(x[1]/tot*100).toFixed(1)}%"></i><b>${won(x[1])}</b></li>`).join("")}</ul><div class="cta-row"><button class="btn" id="cP">${t("prt")}</button><button class="btn line" id="cC">${t("csv")}</button></div>
+ <ol class="xl">${a.map(x=>`<li><span class="xd">${dshow(dadd(x.d,0))}</span><span class="xm"><b>${esc(x.memo||t(x.cat))}</b><small>${x.auto?t("auto"):t(x.cat)}</small></span>${x.img?`<button class="xi" data-xi="${x.id}" aria-label="${t("ph")}"><img src="${x.img}" alt=""></button>`:""}<b class="xa">${won(x.amt)}</b>${x.auto?"":`<button class="xx" data-xd="${x.id}" aria-label="${t("del")}"></button>`}</li>`).join("")}</ol>`:`<p class="empty">${t("noC")}</p>`;
+ if(a.length){$("cC").onclick=()=>{const q=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};dl("busan-expenses.csv","text/csv;charset=utf-8","\ufeff"+[[t("dt"),K("분류","Type"),t("memo"),t("amt")].map(q).join(",")].concat(a.slice().reverse().map(x=>[q(x.d),q(t(x.cat)),q(x.memo),x.amt].join(",")),[["","",q(t("tot")),tot].join(",")]).join("\r\n"))};$("cP").onclick=printRep}
+}
+function printRep(){const a=expAll().reverse(),T=S.trip,im=a.filter(x=>x.img);
+ $("print").innerHTML=`<h1>${t("cost")}</h1><p>${S.user?esc(uname())+(S.user.co?", "+esc(S.user.co):"")+"<br>":""}${T?`${T.start} – ${dstr(dadd(T.start,T.days-1))}`:""}</p><table><thead><tr><th>${t("dt")}</th><th>${K("분류","Type")}</th><th>${t("memo")}</th><th>${t("amt")}</th></tr></thead><tbody>${a.map(x=>`<tr><td>${x.d}</td><td>${t(x.cat)}</td><td>${esc(x.memo)}</td><td>${x.amt.toLocaleString("ko-KR")}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3">${t("tot")}</td><td>${sum(a).toLocaleString("ko-KR")}</td></tr></tfoot></table>${im.length?`<div class="pi">${im.map(x=>`<figure><img src="${x.img}" alt=""><figcaption>${x.d}, ${esc(x.memo||t(x.cat))}, ${won(x.amt)}</figcaption></figure>`).join("")}</div>`:""}`;
+ const all=[...$("print").querySelectorAll("img")];Promise.all(all.map(i=>i.decode().catch(()=>0))).then(()=>window.print())}
+
+/* 홈의 세 단계: 실제 화면과 같은 모양의 예 */
+function renderPhases(){
+ const r=(a,b)=>`<li><span>${a}</span><b>${b}</b></li>`;
+ $("phases").innerHTML=[["b1","plan","mk",r("10:00",t("mt"))+r("14:00",pname(P("wework")))+r("19:00",pname(P("amso")))],["b2","map","map",r(t("work"),"1")+r(t("gym"),"2")+r(t("t_pass"),"Living Week")],["b3","cost","cost",r(t("c1"),won(59800))+r(t("c3"),won(41600))+r(t("tot"),won(101400))]].map(x=>`<li class="panel"><h3>${t(x[0])}</h3><p>${t(x[0]+"d")}</p><ul class="mini">${x[3]}</ul><button class="btn" data-go="${x[1]}">${t(x[2])}</button></li>`).join("");
+}
 
 /* ================= RENDER: HOME ================= */
 function passCard(p){
@@ -736,32 +915,30 @@ function passCard(p){
 }
 document.addEventListener("click",e=>{const d=e.target.closest("[data-pd]"),b=e.target.closest("[data-pb]");if(d)passSheet(PASSES.find(p=>p.id===d.dataset.pd));if(b)startBuy(PASSES.find(p=>p.id===b.dataset.pb))});
 function routeCard(r,compact){
- const p=r.p&&PASSES.find(x=>x.id===r.p);
- return `<article class="route"><div class="ph">${pic(r.img,"(max-width:680px) 100vw, 33vw",[500,800,1300])}</div><div class="bd"><h3>${L(r.t)}</h3><p>${L(r.d)}</p>${compact?`<ol class="tl short">${r.s.map(s=>`<li>${pname(P(s[1]))}</li>`).join("")}</ol><button class="btn line sm" data-go="picks" style="align-self:flex-start;margin-top:auto">${K("코스 자세히 보기","View route")}</button>`:`<ol class="tl">${r.s.map(s=>{const pl=P(s[1]);return `<li><button data-place="${pl.id}"><span class="t">${L(s[0])}</span><b>${pname(pl)}</b><span>${L(s[2])}</span><span class="bn">${L(pl.bn)}</span></button></li>`}).join("")}</ol>${p?`<span class="fit">${p.name}, ${won(p.price)}</span>`:""}`}</div></article>`;
+ return `<article class="route"><div class="ph">${pic(r.img,"(max-width:680px) 100vw, 33vw",[500,800,1300])}</div><div class="bd"><h3>${L(r.t)}</h3><p>${L(r.d)}</p>${compact?`<ol class="tl short">${r.s.map(s=>`<li>${pname(P(s[1]))}</li>`).join("")}</ol><button class="btn line sm" data-use="${r.id}" style="align-self:flex-start;margin-top:auto">${t("use")}</button>`:`<ol class="tl">${r.s.map(s=>{const pl=P(s[1]);return `<li><button data-place="${pl.id}"><span class="t">${L(s[0])}</span><b>${pname(pl)}</b><span>${L(s[2])}</span><span class="bn">${L(pl.bn)}</span></button></li>`}).join("")}</ol><button class="btn line sm" data-use="${r.id}" style="align-self:flex-start;margin-top:auto">${t("use")}</button>`}</div></article>`;
 }
 function renderHome(){
  renderStory();renderSay();$("driftT").textContent=t("featT");$("mapH").textContent=t("map");
- $("howT").textContent=t("howT");$("howP").textContent=K("구매부터 제휴처 이용, 영수증까지 모두 웹에서 끝나요.","From purchase to partner use and receipts, all on the web.");
- $("steps").innerHTML=STEPS.map(s=>`<li class="panel"><h3>${t(s[0])}</h3><p>${L(s[1])}</p></li>`).join("");
+ renderPhases();
  $("priceT").textContent=t("priceT");$("priceP").textContent=K("짧은 출장엔 Living Day, 일주일 워케이션엔 Living Week.","Living Day for short trips, Living Week for a week-long workation.");
- $("homePasses").innerHTML=PASSES.map(passCard).join("");
+ $("priceB").textContent=t("wq");$("homePasses").innerHTML=PASSES.map(passCard).join("");
  $("priceNote").textContent=K("패스 기간은 결제한 시점부터 계산돼요. 미사용 패스는 결제 후 7일 이내 전액 환불돼요.","The pass period starts at payment. Unused passes are fully refundable within 7 days.");
  $("routeT").textContent=t("picks");$("routeP").textContent=K("패스 혜택을 출장·워케이션 동선에 맞춰 엮었어요.","Pass benefits arranged along real trip routes.");
  $("homeRoutes").innerHTML=ROUTES.map(r=>routeCard(r,true)).join("");
- $("ptT").textContent=t("ptT");$("ptP").textContent=K("센텀·해운대·문현·남포까지, 출장 동선에 맞춰 모았어요.","Centum, Haeundae, Munhyeon and Nampo — along business routes.");
- $("homePlaces").innerHTML=PLACES.filter(p=>p.ll).slice(0,6).map(p=>placeRow(p)).join("");
+ $("ptT").textContent=t("exT");$("ptP").textContent=t("ex");
+ $("homePlaces").innerHTML=PLACES.filter(p=>p.ll).slice(0,5).map(p=>placeRow(p)).join("");
  $("ptMore").textContent=K("지도에서 전체 보기 →","See all on the map →").replace(/\s*→$/,"");
  $("cmpT").textContent=t("cmpT");void K("기존 도시 관광 패스는 교통과 관광지 입장 중심이에요. B·PASS Living은 머무는 동안의 생활을 연결해요.","Tourist passes focus on transit and attractions. B·PASS Living connects daily life while you stay.");
  $("cmpH0").textContent=K("항목","Item");$("cmpH1").textContent=K("일반 관광 패스","Typical tourist pass");
  $("cmpBody").innerHTML=CMP.map(r=>`<tr><td>${typeof r[0]==="string"?t(r[0]):L(r[0])}</td><td class="c ${r[1]?"yes":"no"}"><i aria-hidden="true"></i><span class="vh">${r[1]?"✓":"—"}</span></td><td class="c yes"><i aria-hidden="true"></i><span class="vh">✓</span></td></tr>`).join("");
  $("faqT").textContent=t("faqT");
  $("faqList").innerHTML=FAQ.map(f=>`<details class="faq"><summary>${L(f[0])}</summary><p>${L(f[1])}</p></details>`).join("");
- if(S.user){$("ctaT").textContent=K("다음 부산 일정도 패스 하나로","Your next Busan stay, on one pass");$("ctaP").textContent=K("일정에 맞는 코스를 고르고 제휴처를 미리 찾아 두세요.","Pick a route and find partners before you go.");$("ctaB2").textContent=t("picks")}
+ if(S.user){$("ctaT").textContent=K("다음 부산 일정도 패스 하나로","Your next Busan stay, on one pass");$("ctaP").textContent=K("일정에 맞는 코스를 고르고 제휴처를 미리 찾아 두세요.","Pick a route and find partners before you go.");$("ctaB2").textContent=t("cta_pass")}
  else{$("ctaT").textContent=K("가입 없이 데모로 먼저 써 보세요","Try it first with the demo");$("ctaP").textContent=K("패스, 바우처, 지도, 정산까지 모든 기능을 바로 확인할 수 있어요.","See passes, vouchers, the map and settlement right away.");$("ctaB2").textContent=t("demo")}
- $("ctaB1").textContent=t("cta_pass");
+ $("ctaB1").textContent=t("mk");
 }
 document.addEventListener("click",e=>{const q=e.target.closest("[data-mytab]");if(q){myTab=q.dataset.mytab;renderMy()}});
-$("ctaB2").onclick=()=>{if(S.user)go("picks");else{demoLogin();go("pass")}};
+$("ctaB2").onclick=()=>{if(S.user)go("pass");else demoLogin()};
 
 /* ================= RENDER: PASS ================= */
 function drawQR(cv,seed){
@@ -804,7 +981,7 @@ function renderPass(){
 setInterval(()=>{const r=$("remain");if(S.pass&&!isActive()&&r&&r.textContent!=="-")renderAll();else if(r&&isActive())r.textContent=remainTxt()},60000);
 
 /* ================= RENDER: PICKS ================= */
-function renderPicks(){$("pkH").textContent=t("picks");$("pkHP").textContent=K("패스 혜택을 동선에 맞춰 엮었어요. 장소를 누르면 상세 정보가 열려요.","Routes built around pass benefits. Tap a place for details.");$("routes").innerHTML=ROUTES.map(r=>routeCard(r)).join("");$("pkNote").textContent=K("코스와 시간은 예시예요. 장소 사이 이동은 카카오T 핀번호로 해결할 수 있어요.","Routes and times are examples. Use your Kakao T PIN to get around.")}
+function renderPicks(){$("routes").innerHTML=ROUTES.map(r=>routeCard(r,true)).join("");$("pkNote").textContent=K("코스와 시간은 예시예요. 장소 사이 이동은 카카오T 핀번호로 해결할 수 있어요.","Routes and times are examples. Use your Kakao T PIN to get around.")}
 
 /* ================= RENDER: MY ================= */
 let myTab="pass";
@@ -896,13 +1073,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-legal]");i
 /* ================= CHROME ================= */
 function renderChrome(){
  $("topnav").innerHTML=NAVV.map(v=>`<button data-go="${v}" data-nav="${v}">${v==="my"?"My Lounge":t(v)}</button>`).join("");
- $("bnav").innerHTML=NAVV.map(v=>`<button data-go="${v}" data-nav="${v}"><svg viewBox="0 0 24 24"><path d="${NAVIC[v]}"/></svg>${t(v)}</button>`).join("");
+ $("bnav").innerHTML=BNAV.map(v=>`<button data-go="${v}" data-nav="${v}"><svg viewBox="0 0 24 24"><path d="${NAVIC[v]}"/></svg>${t(v)}</button>`).join("");
  $("langBtn").querySelector(".lname").textContent=LANGS[LI[lang]][1];
  $("authBox").innerHTML=S.user?`<button class="pill" id="meBtn" title="My Lounge"><span class="avatar">${esc(uname().slice(0,1))}</span><span class="lname">${esc(uname().length>8?uname().slice(0,8)+"…":uname())}</span></button><button class="pill" id="outBtn">${t("logout")}</button>`:`<button class="pill" id="inBtn">${t("login")}</button><button class="btn sm" id="upBtn">${t("signup")}</button>`;
  if(S.user){$("meBtn").onclick=()=>{myTab="pass";go("my");renderMy()};$("outBtn").onclick=logout}else{$("inBtn").onclick=()=>authSheet("login");$("upBtn").onclick=()=>authSheet("signup")}
- $("ftAbout").textContent=K("부산에 머무는 출장자와 워케이션족을 위한 정주형 생활 패스예요.","A stay-and-live pass for business travelers and workationers in Busan.");
+ $("ftAbout").textContent=t("hl");
  $("ftH1").textContent=K("서비스","Service");$("ftH2").textContent=K("고객지원","Support");
- $("ftSvc").innerHTML=["pass","map","picks","my"].map(v=>`<button data-go="${v}">${v==="my"?"My Lounge":t(v)}</button>`).join("");
+ $("ftSvc").innerHTML=["plan","map","cost","pass","my"].map(v=>`<button data-go="${v}">${v==="my"?"My Lounge":t(v)}</button>`).join("");
  $("ftSup").innerHTML=`<button id="ftHelp">${t("help")}</button><button data-legal="terms">${t("terms")}</button><button data-legal="privacy">${t("privacy")}</button><button data-legal="refund">${t("refund")}</button>`;
  $("ftHelp").onclick=helpSheet;
  $("ftProto").textContent=K("시연용 프로토타입이에요. 결제는 실제로 이뤄지지 않으며, 제휴 및 운영 정보는 바뀔 수 있어요. 사진은 분위기 연출용이에요.","Demo prototype. No real payments are made; partner details may change. Photos are for illustration.");
@@ -914,11 +1091,12 @@ function applyLang(){
  renderAll();
  if(markers&&map){PLACES.filter(p=>p.ll).forEach(p=>{const m=markers[p.id];if(m){m.unbindTooltip();m.bindTooltip(pname(p),{direction:"top",offset:[0,-34]})}})}
 }
-function renderAll(){renderChrome();renderHome();renderPass();renderPicks();renderMy();renderMap(false)}
+function renderAll(){renderChrome();renderHome();renderPass();renderPicks();renderPlan();renderCost();renderToday();renderMy();renderMap(false)}
 
 applyLang();
 startStory();
-const h0=location.hash.slice(1);go(VIEWS.includes(h0)?h0:"home");kick();
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+const h0=readHash();go(VIEWS.includes(h0)?h0:"home");kick();
 }
 </script>
 </body>
