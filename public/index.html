@@ -17,8 +17,7 @@
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/icon-180.png">
 <link rel="stylesheet" href="fonts/wanted.css?v=6d90e7a7">
-<link rel="preload" href="fonts/sign/mr-de-haviland-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=46e4bb7d">
+<link rel="stylesheet" href="css/site.css?v=d2464bad">
 </head>
 <body class="home" data-tone="dark" data-hd="photo">
 <a class="skip" href="#main" id="skipL">본문으로 건너뛰기</a>
@@ -40,7 +39,7 @@
  <div id="todayV" data-tone="cream"></div>
  <div class="story" id="story" data-tone="dark" data-hd="photo">
   <div class="stage" id="stage">
-   <div class="frames" id="frames"><div class="fr"><picture><source media="(max-aspect-ratio:4/5)" srcset="https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=1300&amp;q=82 1300w, https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=2000&amp;q=82 2000w" sizes="max(100vw,80vh)"><img src="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=82" srcset="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=82 1800w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=2600&amp;q=82 2600w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=3600&amp;q=82 3600w" sizes="max(100vw,150vh)" alt="" fetchpriority="high"></picture></div></div>
+   <div class="frames" id="frames"><div class="fr"><picture><source media="(max-aspect-ratio:1/1)" srcset="https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=1300&amp;q=82 1300w, https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=2000&amp;q=82 2000w" sizes="max(100vw,80vh)"><img src="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=82" srcset="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=82 1800w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=2600&amp;q=82 2600w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=3600&amp;q=82 3600w" sizes="max(100vw,150vh)" alt="" fetchpriority="high"></picture></div></div>
    <div id="caps"></div>
   </div>
  </div>
@@ -161,6 +160,7 @@
 
 <script src="vendor/leaflet.js?v=5a640ff8"></script>
 <script src="vendor/lenis.min.js?v=434c0c01"></script>
+<script src="js/sign.js?v=e47fd5df"></script>
 <script src="js/config.js?v=9c798bac"></script>
 <script src="js/kakao-map.js?v=a6d07b94"></script>
 <script src="js/text-trip.js?v=9c5d99cf"></script>
@@ -380,9 +380,39 @@ $("frames").insertAdjacentHTML("beforeend",DAY.map(d=>`<div class="fr">${pic(d[2
 const FR=[...document.querySelectorAll("#frames .fr")].map(e=>[e,e.querySelector("img")]);
 function renderStory(){
  const f=c=>FEATS.find(x=>x.c===c);
- $("caps").innerHTML=`<div class="cap hero" data-k="0"><div><h1 class="sign" lang="en" dir="ltr"><span>Work &amp; Stay</span><span>in Busan</span></h1><p class="lead">${t("hl")}</p><p>${t("hp")}</p></div><div class="cta-row"><button class="btn lg" data-go="plan">${t("mk")}</button><button class="btn lg glass" data-demo>${t("demo")}</button></div></div>`
+ $("caps").innerHTML=`<div class="cap hero" data-k="0"><h1 class="sign" lang="en" dir="ltr" aria-label="Work &amp; Stay in Busan">${signSvg()}</h1><div class="foot"><div><p class="lead">${t("hl")}</p><p>${t("hp")}</p></div><div class="cta-row"><button class="btn lg" data-go="plan">${t("mk")}</button><button class="btn lg glass" data-demo>${t("demo")}</button></div></div></div>`
  +DAY.map((x,i)=>`<div class="cap" data-k="${i+1}"><span class="time">${x[0]}</span><div class="tx"><h2>${t(x[1])}</h2><p>${L(f(x[1]).d)}</p><span class="gets">${t(f(x[1]).b)}</span></div></div>`).join("");
- lastS=-1;kick();
+ placeHero();writeSign();lastS=-1;kick();
+}
+/* 첫 화면 글씨: 바다 위에 펜이 지나간 자리대로 나타난다. 한 번 쓴 뒤에는(언어를 바꿔도) 다시 쓰지 않는다 */
+let signT=0;
+function signSvg(){
+ const done=signT&&performance.now()>signT;
+ return SIGN.map((g,i)=>{const ps=g.s.map(([d,,w])=>`<path d="${d}" pathLength="1" stroke-width="${w}"/>`).join("");
+  return `<svg viewBox="${g.v}" aria-hidden="true">${done?"":`<mask id="sg${i}" maskUnits="userSpaceOnUse" x="-400" y="-900" width="4200" height="1500"><g class="pen">${ps}</g></mask><g class="wake">${ps}</g>`}<path class="ink" d="${g.d}"${done?"":` mask="url(#sg${i})"`}/></svg>`}).join("");
+}
+function writeSign(){
+ const pen=[...document.querySelectorAll(".sign .pen path")],wake=[...document.querySelectorAll(".sign .wake path")],L=SIGN.flatMap(g=>g.s.map(x=>x[1]));
+ if(!pen.length)return;
+ let at=350,px=null;
+ pen.forEach((e,i)=>{const dur=35+L[i]*.112,n=SIGN[0].s.length;if(i===n)at+=140;
+  const o={delay:at,duration:dur,easing:"cubic-bezier(.4,.1,.5,.95)",fill:"both"};e.animate({strokeDashoffset:[1.03,0]},o);
+  if(!rm){const w=+wake[i].getAttribute("stroke-width");wake[i].animate({strokeDashoffset:[1.03,0]},o);
+   wake[i].animate({strokeWidth:[w*.8+"px",w*3.4+"px"],opacity:[.2,0]},{delay:at+dur*.35,duration:1500+dur,easing:"cubic-bezier(.2,.6,.3,1)",fill:"both"})}
+  at+=dur*.9+(L[i]<100?30:0)});
+ signT=performance.now()+at+1900;
+ const box=document.querySelector(".sign");
+ setTimeout(()=>{if(!box.isConnected)return;box.querySelectorAll("mask,.wake").forEach(e=>e.remove());box.querySelectorAll(".ink").forEach(e=>e.removeAttribute("mask"))},at+1900);
+}
+/* 수평선(--wl)을 글자 바로 위에 맞춘다. 사진은 CSS가 이 높이에 수평선이 오도록 놓는다 */
+function placeHero(){
+ const cap=document.querySelector(".cap.hero");if(!cap||!stage.offsetHeight)return;
+ const H=stage.offsetHeight,sign=cap.querySelector(".sign"),foot=cap.querySelector(".foot"),gap=H*.03,pad=parseFloat(getComputedStyle(cap).bottom)||0;
+ const top=document.querySelector("header").offsetHeight+H*.1;
+ stage.style.setProperty("--sk",1);
+ const room=H-pad-foot.offsetHeight-H*.03-gap,h=sign.offsetHeight;
+ const k=clampN((room-top)/h,.45,1);stage.style.setProperty("--sk",k.toFixed(3));
+ stage.style.setProperty("--wl",Math.round(clampN(room-h*k,top*.9,H*.4))+"px");
 }
 /* 휠 한 칸씩 뚝뚝 끊기지 않게 */
 const smooth=window.Lenis&&matchMedia("(pointer:fine)").matches?new window.Lenis({lerp:.11,autoRaf:true}):null;
@@ -443,7 +473,7 @@ function frame(now){
  if(!rest)raf=requestAnimationFrame(frame);
 }
 function kick(){if(!raf)raf=requestAnimationFrame(frame)}
-function startStory(){addEventListener("scroll",kick,{passive:true});addEventListener("resize",()=>{lastS=-1;kick()});document.addEventListener("visibilitychange",kick);curS=targetS();kick();if(document.fonts)document.fonts.ready.then(()=>{lastS=-1;kick()})}
+function startStory(){addEventListener("scroll",kick,{passive:true});addEventListener("resize",()=>{placeHero();lastS=-1;kick()});document.addEventListener("visibilitychange",kick);curS=targetS();kick();if(document.fonts)document.fonts.ready.then(()=>{lastS=-1;kick()})}
 $("skipL").addEventListener("click",e=>{e.preventDefault();const m=cur==="home"?$("sPass"):$("main");m.tabIndex=-1;m.focus({preventScroll:true});m.scrollIntoView({block:"start",behavior:"instant"})});
 
 /* ================= AUTH ================= */
