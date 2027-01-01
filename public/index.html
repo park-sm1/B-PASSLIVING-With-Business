@@ -607,8 +607,8 @@ async function initMap(){
  if(kk){GL=kk;KP=kk.places;map=kk.map("map",[35.135,129.095],12);map.on("click",()=>{F.sel=null;paintMarkers()});addPins();realKey="";renderMap(true);fixPins();return}
   if(typeof window.L==="undefined"){$("map").innerHTML=`<div class="empty" style="padding-top:120px">${K("지도 라이브러리를 불러오지 못했어요. 아래 목록으로 찾아 주세요.","Couldn't load the map library. Use the list instead.")}</div>`;return}
  map=GL.map("map",{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([35.135,129.095],12);
- baseLayer=GL.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
- baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback){if(!altTiles){altTiles=true;tileErr=0;map.removeLayer(baseLayer);baseLayer=GL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback)useFallback()});baseLayer.on("tileload",()=>{tileErr=-999})}else useFallback()}});
+ baseLayer=GL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback)useFallback()});
  baseLayer.on("tileload",()=>{tileErr=-999});
  map.on("click",()=>{F.sel=null;paintMarkers()});
  addPins();
