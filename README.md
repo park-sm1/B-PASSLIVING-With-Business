@@ -4,7 +4,7 @@
 
 사이트: https://park-sm1.github.io/B-PASSLIVING-With-Business/
 
-GitHub Pages로 열린다. `main`에 올리면 1~2분 뒤 자동으로 바뀐다.
+GitHub Pages로 열린다. `main`에 올리면 1~2분 뒤 자동으로 바뀐다. CSS나 JS를 고쳤다면 올리기 전에 `npm run stamp`를 실행한다 (안 하면 방문자에게 최대 10분쯤 예전 파일이 섞여 보인다).
 
 ## 실행
 ```
