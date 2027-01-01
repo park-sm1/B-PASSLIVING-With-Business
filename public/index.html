@@ -415,7 +415,7 @@ function placeDrift(){
 const TN=[...document.querySelectorAll("#v-home>[data-tone]")],ftEl=document.querySelector("footer"),DB=document.body.dataset;
 function tone(){
  const m=innerHeight*.52;let x="cream",hd="";
- if(cur==="home")TN.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<=m&&r.bottom>m)x=e.dataset.tone;if(e.dataset.hd&&r.top<=40&&r.bottom>60)hd="photo"});
+ if(cur==="home")TN.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<=m&&r.bottom>m)x=e.dataset.tone;if(e.dataset.hd&&r.top<=40&&r.bottom>innerHeight*.55)hd="photo"});
  if(ftEl.getBoundingClientRect().top<=m)x="rust";
  if(DB.tone!==x)DB.tone=x;if((DB.hd||"")!==hd)DB.hd=hd;
 }
