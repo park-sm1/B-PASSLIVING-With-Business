@@ -149,7 +149,7 @@
    <div><h2 class="fth" id="ftH1"></h2><div id="ftSvc"></div></div>
    <div><h2 class="fth" id="ftH2"></h2><div id="ftSup"></div></div>
   </div>
-  <div class="legal"><p>© 2026–2027 B·PASS Living, Team 디역비</p><p id="ftProto"></p><p>Photos: Unsplash. Álvaro Bernal, Artem Korolev, Aalo Lens, Cecelia Chang, Finn, Lee eunsu, Luke Ow, Minku Kang, note thanun, pourya z, Rina Kemppainen, Ryoo Geon Uk, Thomas Roger Lux, B L, Jaythen Bag-ayan, ㅈㅇㅁ</p></div>
+  <div class="legal"><p>© 2026–2027 B·PASS Living, Team 디역비</p><p id="ftProto"></p><p>Photos: Unsplash. Álvaro Bernal, Artem Korolev, Aalo Lens, Cecelia Chang, Finn, Lee eunsu, Luke Ow, Minku Kang, note thanun, pourya z, Rina Kemppainen, Ryoji Iwata, Ryoo Geon Uk, Thomas Roger Lux, B L, Jaythen Bag-ayan, ㅈㅇㅁ</p></div>
   <a class="ftlogo" id="ftLogo" href="#home" data-go="home" data-top aria-label="B·PASS Living"><svg viewBox="0 -2 714 128" aria-hidden="true"><use href="#lgx"/></svg></a>
  </div>
 </footer>
@@ -371,7 +371,7 @@ window.addEventListener("hashchange",()=>{const h=readHash();if(VIEWS.includes(h
 
 /* ================= 부산의 하루 (스크롤) ================= */
 const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DAY=[["07:30","gym","1758448756350-3d0eec02ba37","50% 60%"],["09:00","taxi","1748787105824-ecc285d2307f","50% 70%"],["10:30","work","1702573165209-5780cc9475b2","60% 78%"],["15:00","cafe","1621343607959-5d11ff0f1e39","40% 50%"],["19:00","food","1748838316813-ca91d01294d8","50% 40%"]];
+const DAY=[["07:30","gym","1758448756350-3d0eec02ba37","50% 60%"],["09:00","taxi","1544011527-fcef363fb7ac","30% 14%"],["10:30","work","1702573165209-5780cc9475b2","60% 78%"],["15:00","cafe","1621343607959-5d11ff0f1e39","40% 50%"],["19:00","food","1748838316813-ca91d01294d8","50% 40%"]];
 const story=$("story"),stage=$("stage"),N=DAY.length;
 $("frames").insertAdjacentHTML("beforeend",DAY.map(d=>`<div class="fr">${pic(d[2],"100vw",[900,1800,2600]).replace('loading="lazy" ',"").replace('alt=""',`alt="" style="object-position:${d[3]}"`)}</div>`).join(""));
 const FR=[...document.querySelectorAll("#frames .fr")].map(e=>[e,e.querySelector("img")]);
