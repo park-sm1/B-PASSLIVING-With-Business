@@ -350,7 +350,7 @@ const NAVIC={home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",pas
 let cur=null;
 function go(v,keepScroll){
  if(!VIEWS.includes(v))v="home";
- if(v!==cur){cur=v;document.querySelectorAll("main .view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.body.classList.toggle("home",v==="home");if(!keepScroll)window.scrollTo({top:0,behavior:"instant"});if(smooth&&!keepScroll)smooth.scrollTo(0,{immediate:true,force:true});if(v==="home"){goal=0;curS=targetS();velS=0;lastS=-1}kick()}
+ if(v!==cur){cur=v;document.querySelectorAll("main .view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.body.classList.toggle("home",v==="home");if(!keepScroll)window.scrollTo({top:0,behavior:"instant"});if(smooth&&!keepScroll)smooth.scrollTo(0,{immediate:true,force:true});if(v==="home"){goal=0;curS=targetS();velS=0;lastS=-1}tone();kick()}
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===v));
  try{if(location.hash!=="#"+v){const y=scrollY;location.hash=v;window.scrollTo({top:keepScroll?y:0,behavior:"instant"})}}catch(e){}
  if(v==="map")setTimeout(initMap,30);
@@ -423,8 +423,8 @@ function tone(){
 function frame(now){
  raf=0;tone();placeFoot();
  if(cur!=="home"){lastT=0;return}
- const g=targetS(),dt=lastT?Math.min(.034,(now-lastT)/1000):.016;lastT=now;
- velS+=((g-curS)*24-velS*9.8)*dt;curS+=velS*dt;
+ const g=targetS(),n=lastT?Math.min(24,Math.max(1,Math.round((now-lastT)/8.33))):2;lastT=now;
+ for(let i=0;i<n;i++){velS+=((g-curS)*24-velS*9.8)/120;curS+=velS/120}
  const rest=Math.abs(g-curS)<.0008&&Math.abs(velS)<.004;if(rest){curS=g;velS=0;lastT=0}
  if(curS!==lastS){placeStory(curS);lastS=curS}
  placeSay();placeDrift();placeGrow();
