@@ -19,4 +19,4 @@ npm start   # http://localhost:3000
 
 ## 로고
 B는 표 모양으로 잘린 패스, 가운뎃점은 표에서 펀치로 뚫려 나온 동그라미.
-색: 먹색 `#14171A`, 점은 부산 시화인 동백의 빨강 `#E5383B`. 어두운 바탕에는 `logo-white.svg`, 한 가지 색만 쓸 때는 `logo-black.svg`.
+색: 짙은 올리브 `#12150A`, 크림 `#FFEDCA`, 점은 적갈색 `#C9592C`. 어두운 바탕에는 `logo-white.svg`, 한 가지 색만 쓸 때는 `logo-black.svg`.
