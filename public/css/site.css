@@ -69,17 +69,20 @@ nav.bottom button.on{color:var(--ink);font-weight:620}
 
 /* ---------- 첫 화면과 하루 ---------- */
 .view{display:none}.view.on{display:block}
-.story{height:calc(100vh + 5*105vh);height:calc(100svh + 5*105svh);position:relative;background:var(--leaf)}
+@font-face{font-family:Sign;src:url(../fonts/sign/mr-de-haviland-latin-400-normal.woff2) format("woff2");font-display:block}
+.story{height:calc(100vh + 6*64vh);height:calc(100svh + 6*64svh);position:relative;background:var(--leaf)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--petal);background:var(--leaf);--sea:var(--petal);--on-sea:var(--leaf);--sea-h:#fff}
 .frames,.fr{position:absolute;inset:0}.fr{overflow:hidden;background:#2b2f1e}.fr+.fr{visibility:hidden}
 .fr img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,16,6,.82),rgba(14,16,6,.5) 30%,rgba(14,16,6,0) 62%),linear-gradient(to bottom,rgba(14,16,6,.42),rgba(14,16,6,0) 24%)}
 .fr:first-child::after{background:linear-gradient(to top,rgba(14,16,6,.72),rgba(14,16,6,.34) 42%,rgba(14,16,6,0) 66%),linear-gradient(to bottom,rgba(14,16,6,.34),rgba(14,16,6,0) 24%)}
-.biglogo{position:absolute;left:var(--pad);bottom:clamp(24px,4vh,44px);width:calc(100% - 2*var(--pad));height:auto;transform-origin:0 0;color:var(--petal);pointer-events:none;overflow:visible;z-index:3;will-change:transform}
-.home header .logo{opacity:0}
-.cap{position:absolute;left:var(--pad);right:var(--pad);opacity:0;will-change:opacity,transform}
-.cap.hero{bottom:calc(clamp(24px,4vh,44px) + (100vw - 2*var(--pad))*.18 + clamp(20px,4vh,44px));display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap}
-.cap h1{font-size:clamp(36px,4.3vw,72px);max-width:11em;line-height:1.1}
+.cap{position:absolute;left:max(var(--pad),calc(50vw - 840px + var(--pad)));right:max(var(--pad),calc(50vw - 840px + var(--pad)));opacity:0;will-change:opacity,transform}
+.cap.hero{bottom:clamp(36px,6vh,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap}
+.sign{font-family:Sign,cursive;font-weight:400;font-size:clamp(84px,min(15.5vw,29vh),340px);line-height:.78;letter-spacing:0!important;margin-left:-.04em;padding-bottom:.17em;white-space:nowrap;overflow-wrap:normal!important}
+.sign span{display:block;width:max-content;max-width:100%;padding:.12em .16em .2em .06em;margin:0 0 -.2em -.06em;letter-spacing:0!important}.sign span+span{margin-left:.5em}
+.sign span{animation:sign 1.5s cubic-bezier(.45,.1,.3,1) .25s both}.sign span+span{animation-delay:1.5s;animation-duration:1.7s}
+@keyframes sign{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -6% -20% 0)}}
+.cap .lead{font-size:clamp(20px,1.75vw,32px);font-weight:540;letter-spacing:-.025em;margin-top:clamp(18px,3.4vh,38px)}.cap .lead+p{margin-top:6px}
 .cap p{font-size:clamp(17px,1.3vw,21px);line-height:1.5;margin-top:14px;max-width:30em}
 .cap:not(.hero){bottom:clamp(36px,6vh,72px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 .cap .time{font-size:clamp(88px,18.5vw,340px);font-weight:440;line-height:.74;letter-spacing:-.07em;margin-left:-.05em;padding-bottom:.02em;font-variant-numeric:tabular-nums}
@@ -87,12 +90,12 @@ nav.bottom button.on{color:var(--ink);font-weight:620}
 .cap .gets{display:inline-block;margin-top:18px;padding:7px 12px;border-radius:4px;background:var(--petal);color:var(--leaf);font-weight:560;font-size:16px;line-height:1.35}
 .cta-row{display:flex;flex-wrap:wrap;gap:8px}
 #homeStatus{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}#homeStatus b{display:block;font-size:20px;font-weight:600}#homeStatus span{display:block}
-@media(max-width:760px),(max-aspect-ratio:4/5){.cap h1{font-size:clamp(38px,10.4vw,76px)}.cap:not(.hero){grid-template-columns:1fr;gap:26px;bottom:32px}.cap .time{font-size:clamp(104px,33vw,300px)}.cap.hero{gap:22px}.cap .tx{max-width:34em}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.sign{font-size:min(21vw,22vh)}.sign span+span{margin-left:.1em}.cap:not(.hero){grid-template-columns:1fr;gap:26px;bottom:32px}.cap .time{font-size:clamp(104px,33vw,300px)}.cap.hero{gap:22px}.cap .tx{max-width:34em}}
 @media(max-width:400px){.cta-row,.cta-row .btn{width:100%}}
-@media(max-height:560px) and (min-width:761px){.cap p{display:none}.cap h1{font-size:34px}}
+@media(max-height:560px) and (min-width:761px){.cap:not(.hero) p{display:none}}
 
 /* 휴대폰·태블릿: 아래 탭 높이만큼 올린다 */
-@media(max-width:1059px){.stage{--nb:calc(64px + env(safe-area-inset-bottom))}.biglogo{bottom:calc(var(--nb) + 20px)}.cap.hero{bottom:calc(var(--nb) + 20px + (100vw - 2*var(--pad))*.18 + 26px)}.cap:not(.hero){bottom:calc(var(--nb) + 30px)}.drift-in{padding-bottom:64px}}
+@media(max-width:1059px){.stage{--nb:calc(64px + env(safe-area-inset-bottom))}.cap.hero{bottom:calc(var(--nb) + 28px)}.cap:not(.hero){bottom:calc(var(--nb) + 30px)}.drift-in{padding-bottom:64px}}
 
 /* ---------- 섹션 ---------- */
 .sec{padding:clamp(80px,10vw,176px) 0}.wrap.sec{padding-inline:var(--pad)}.sec+.sec{padding-top:0}.grow+.sec{padding-top:clamp(80px,10vw,176px)}
@@ -132,7 +135,7 @@ nav.bottom button.on{color:var(--ink);font-weight:620}
 .drift{height:400vh;position:relative}.drift-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .drift h2{grid-area:1/1;position:relative;z-index:2;text-align:center;padding:0 var(--pad);font-size:clamp(46px,6.1vw,118px);line-height:1.06;letter-spacing:-.06em}@media(min-width:761px){.drift h2{max-width:54vw;padding:0}}
 @media(min-width:0){.cap .time{letter-spacing:-.07em!important;direction:ltr;justify-self:start}}[dir=rtl] .cap .time{margin:0}
-@media(max-width:400px) and (max-height:620px){.cap.hero p,.cap.hero .btn.glass{display:none}.cap h1{font-size:31px}}
+@media(max-width:400px) and (max-height:620px){.cap.hero p,.cap.hero .btn.glass{display:none}}
 #driftP{position:absolute;inset:0}.df{position:absolute;top:0;width:calc(var(--w)*1vw);overflow:hidden;will-change:transform;visibility:hidden;background:var(--mist)}.df img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.df{width:calc(var(--w)*2vw);z-index:3}.df:nth-child(even){left:auto!important;right:0}}
 
@@ -170,6 +173,9 @@ nav.bottom button.on{color:var(--ink);font-weight:620}
 @media(max-width:760px){.cta .wrap{grid-template-columns:1fr}}
 footer{overflow:hidden;color:var(--ink);padding:clamp(48px,6vw,104px) 0 clamp(28px,3.6vw,56px);font-size:17px}footer{min-height:101vh;display:flex}footer>.wrap{display:flex;flex-direction:column}footer .legal{margin-top:auto!important;padding-top:56px}footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px}#ftAbout{font-size:clamp(24px,2.5vw,42px);line-height:1.22;letter-spacing:-.04em;max-width:17em}footer .fth{font-size:16px;margin-bottom:10px;font-weight:620;letter-spacing:-.01em}footer button{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:auto;border:0;background:none;color:inherit;padding:8px 0;text-align:start}footer .legal{margin:clamp(56px,8vw,140px) 0 28px;font-size:14.5px;line-height:1.55;display:grid;gap:4px;max-width:70em}.ftlogo{display:block;color:inherit}.ftlogo svg{display:block;width:100%;height:auto;overflow:visible}
 @media(hover:hover){footer button:hover{text-decoration:underline;text-underline-offset:5px}}@media(max-width:680px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>:first-child{grid-column:1/-1}}
+
+/* 카카오맵 표시 */
+.km{position:relative;cursor:pointer}.kmdot{display:block;width:18px;height:18px;margin:2px;border-radius:50%;background:#12150a;border:3px solid #fff;box-shadow:0 2px 6px rgba(14,16,6,.3)}.kmtip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);padding:5px 10px;border-radius:4px;background:#12150a;color:#ffedca;font-size:13.5px;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none}.km:hover .kmtip,.km:focus-visible .kmtip{opacity:1}
 
 /* ---------- 디지털 패스 ---------- */
 .dp{border-radius:4px;padding:28px;background:var(--mist);color:var(--ink)}.dp.week{background:#12150a;color:#fff}.dp.day{background:var(--mist);color:var(--ink)}.dp.off{background:transparent;box-shadow:inset 0 0 0 1px #c2aa7a}
@@ -238,7 +244,7 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 15px;border:1px so
 .spinner{width:46px;height:46px;border-radius:50%;border:4px solid var(--sea-soft);border-top-color:var(--sea);animation:spin 1s linear infinite;margin:20px auto}@keyframes spin{to{transform:rotate(360deg)}}
 .legaltxt{font-size:16px;color:var(--sub);display:grid;gap:8px}.legaltxt h4{color:var(--ink);margin-top:10px}
 .toast{position:fixed;left:50%;bottom:92px;z-index:90;transform:translate(-50%,14px);background:#12150a;color:#fff;padding:14px 22px;border-radius:4px;font-weight:560;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--out);max-width:90vw;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.14)}.toast.on{opacity:1;transform:translate(-50%,0)}@media(min-width:1060px){.toast{bottom:36px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}body{transition-duration:.7s!important}.spinner{animation-duration:1.4s!important;animation-iteration-count:infinite!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}body{transition-duration:.7s!important}.sign span{animation-duration:1.5s!important}.spinner{animation-duration:1.4s!important;animation-iteration-count:infinite!important}}
 
 /* 결제 결과·안내 페이지 */
 body.plain{min-height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--bg);padding:0}.plain header{padding:26px 0}.plain main{align-self:center;padding-bottom:12vh}.plain h1{font-size:clamp(34px,5vw,60px);font-weight:540;letter-spacing:-.042em}.plain main p{font-size:18.5px;color:var(--sub);margin-top:16px;max-width:34em}.plain h2{font-size:23px;margin-top:38px}.plain main h2+p{margin-top:8px;font-size:17px}.plain .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}

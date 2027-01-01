@@ -52,6 +52,11 @@ const setPass = (req, planId) => {
 };
 
 /* ROUTES */
+// 카카오맵 JavaScript 키 (브라우저에 공개되는 키. 카카오 개발자사이트에 등록한 도메인에서만 동작한다)
+app.get("/api/config", (req, res) => {
+  res.json({ kakaoMapKey: process.env.KAKAO_MAP_KEY || "" });
+});
+
 app.get("/api/me", (req, res) => {
   if (!req.session.user) return res.status(401).json({});
   res.json({ user: req.session.user, pass: req.session.pass });

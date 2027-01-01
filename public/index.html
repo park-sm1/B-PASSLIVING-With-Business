@@ -16,6 +16,7 @@
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/icon-180.png">
 <link rel="stylesheet" href="fonts/wanted.css">
+<link rel="preload" href="fonts/sign/mr-de-haviland-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="home" data-tone="dark" data-hd="photo">
@@ -39,7 +40,6 @@
   <div class="stage" id="stage">
    <div class="frames" id="frames"><div class="fr"><picture><source media="(max-aspect-ratio:4/5)" srcset="https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=800&amp;q=74 800w, https://images.unsplash.com/photo-1785381451177-345c0033aaa1?auto=format&amp;fit=crop&amp;w=1300&amp;q=74 1300w" sizes="100vw"><img src="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=74" srcset="https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1200&amp;q=74 1200w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=1800&amp;q=74 1800w, https://images.unsplash.com/photo-1777018712016-359e68978534?auto=format&amp;fit=crop&amp;w=2600&amp;q=74 2600w" sizes="100vw" alt="" fetchpriority="high"></picture></div></div>
    <div id="caps"></div>
-   <svg class="biglogo" id="bigLogo" viewBox="0 -2 714 128" aria-hidden="true"><use href="#lgx"/></svg>
   </div>
  </div>
 
@@ -149,10 +149,12 @@
 </footer>
 
 <nav class="bottom" id="bnav"></nav>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="modal" data-lenis-prevent role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/leaflet.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/kakao-map.js"></script>
 <script>
 {
 /* ================= LANGUAGES ================= */
@@ -348,7 +350,7 @@ const NAVIC={home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",pas
 let cur=null;
 function go(v,keepScroll){
  if(!VIEWS.includes(v))v="home";
- if(v!==cur){cur=v;document.querySelectorAll("main .view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.body.classList.toggle("home",v==="home");if(!keepScroll)window.scrollTo({top:0,behavior:"instant"});if(v==="home"){curS=targetS();lastS=-1}kick()}
+ if(v!==cur){cur=v;document.querySelectorAll("main .view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.body.classList.toggle("home",v==="home");if(!keepScroll)window.scrollTo({top:0,behavior:"instant"});if(smooth&&!keepScroll)smooth.scrollTo(0,{immediate:true,force:true});if(v==="home"){goal=0;curS=targetS();velS=0;lastS=-1}kick()}
  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===v));
  try{if(location.hash!=="#"+v){const y=scrollY;location.hash=v;window.scrollTo({top:keepScroll?y:0,behavior:"instant"})}}catch(e){}
  if(v==="map")setTimeout(initMap,30);
@@ -359,31 +361,30 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEW
 /* ================= 부산의 하루 (스크롤) ================= */
 const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DAY=[["07:30","gym","1758448756350-3d0eec02ba37","50% 60%"],["09:00","taxi","1748787105824-ecc285d2307f","50% 70%"],["10:30","work","1702573165209-5780cc9475b2","60% 78%"],["15:00","cafe","1621343607959-5d11ff0f1e39","40% 50%"],["19:00","food","1748838316813-ca91d01294d8","50% 40%"]];
-const story=$("story"),stage=$("stage"),big=$("bigLogo"),hlogo=document.querySelector("header .logo"),N=DAY.length;
-$("frames").insertAdjacentHTML("beforeend",DAY.map(d=>`<div class="fr">${pic(d[2],"100vw",[900,1800,2600]).replace('alt=""',`alt="" style="object-position:${d[3]}"`)}</div>`).join(""));
+const story=$("story"),stage=$("stage"),N=DAY.length;
+$("frames").insertAdjacentHTML("beforeend",DAY.map(d=>`<div class="fr">${pic(d[2],"100vw",[900,1800,2600]).replace('loading="lazy" ',"").replace('alt=""',`alt="" style="object-position:${d[3]}"`)}</div>`).join(""));
 const FR=[...document.querySelectorAll("#frames .fr")].map(e=>[e,e.querySelector("img")]);
 function renderStory(){
  const a=isActive(),f=c=>FEATS.find(x=>x.c===c);
  const st=!S.user?"":`<div id="homeStatus"><div><b>${a?S.pass.name:KV(`${uname()}님의 패스`,"{0}'s pass",esc(uname()))}</b><span>${a?KV(`${Math.ceil((S.pass.exp-Date.now())/86400000)}일 남음 · ${fmtD(S.pass.exp)} 만료`,"{0} days left · expires {1}",Math.ceil((S.pass.exp-Date.now())/86400000),fmtD(S.pass.exp)):S.pass?K("이용 기간이 끝났어요","Your pass has expired"):K("아직 구매한 패스가 없어요","No pass yet")}</span></div><button class="btn lg" data-go="pass">${a?K("패스 열기","Open pass"):t("cta_pass")}</button></div>`;
- $("caps").innerHTML=`<div class="cap hero" data-k="0"><div><h1>${t("h1t")}</h1><p>${t("h1p")}</p></div>${st||`<div class="cta-row"><button class="btn lg" data-go="pass">${t("cta_pass")}</button><button class="btn lg glass" data-demo>${t("demo")}</button></div>`}</div>`
+ $("caps").innerHTML=`<div class="cap hero" data-k="0"><div><h1 class="sign" lang="en" dir="ltr"><span>Come for work,</span><span>stay for Busan.</span></h1><p class="lead" lang="en" dir="ltr">Business trips and workations in Busan</p><p>${t("h1p")}</p></div>${st||`<div class="cta-row"><button class="btn lg" data-go="pass">${t("cta_pass")}</button><button class="btn lg glass" data-demo>${t("demo")}</button></div>`}</div>`
  +DAY.map((x,i)=>`<div class="cap" data-k="${i+1}"><span class="time">${x[0]}</span><div class="tx"><h2>${t(x[1])}</h2><p>${L(f(x[1]).d)}</p><span class="gets">${t(f(x[1]).b)}</span></div></div>`).join("");
  lastS=-1;kick();
 }
-let curS=0,lastS=-1,raf=0;
+/* 휠 한 칸씩 뚝뚝 끊기지 않게 */
+const smooth=window.Lenis&&matchMedia("(pointer:fine)").matches?new window.Lenis({lerp:.11,autoRaf:true}):null;
+let curS=0,velS=0,goal=0,lastT=0,lastS=-1,raf=0;
 const clampN=(v,a,b)=>v<a?a:v>b?b:v,ease=f=>f*f*(3-2*f);
+/* 스크롤 위치는 몇 번째 사진인지만 정하고, 넘어가는 동작은 시간에 맞춰 끝까지 이어진다 */
 function targetS(){
  const r=story.getBoundingClientRect(),len=r.height-stage.offsetHeight;if(len<=0)return 0;
- const p=clampN(-r.top/len,0,1)*N,i=Math.min(N-1,Math.floor(p)),f=clampN((p-i-.2)/.62,0,1);return i+ease(f);
+ const x=clampN(-r.top/len,0,1)*(N+1)+.38,n=Math.min(N,Math.floor(x));
+ if(Math.abs(x-goal-.5)>.56||r.top>=0)goal=n;return goal;
 }
 function placeStory(s){
- FR.forEach(([e,im],k)=>{if(!k)return;const q=clampN(s-k+1,0,1);e.style.visibility=q>0&&s<k+1?"visible":"hidden";
-  if(rm)e.style.opacity=q;else{e.style.clipPath=`inset(${((1-q)*100).toFixed(2)}% 0 0 0)`;im.style.transform=`translate3d(0,${((1-q)*16).toFixed(2)}%,0) scale(1.02)`}});
- document.querySelectorAll("#caps .cap").forEach(c=>{const d=s-+c.dataset.k,o=1-clampN((Math.abs(d)-.12)/.26,0,1);c.style.opacity=o;c.style.transform=rm?"none":`translate3d(0,${(-d*110).toFixed(1)}px,0)`;c.style.visibility=o>.02?"visible":"hidden";c.style.pointerEvents=o>.6?"auto":"none"});
- /* 첫 화면의 큰 로고가 머리말 자리로 들어간다 */
- const q=ease(clampN(s/.72,0,1)),W=big.offsetWidth,X=big.offsetLeft,Y=big.offsetTop;
- if(rm){big.style.opacity=1-clampN(s/.4,0,1);hlogo.style.opacity=clampN((s-.3)/.4,0,1)}
- else{const g=hlogo.getBoundingClientRect(),z=1+(g.width/W-1)*q;big.style.transform=`translate3d(${((g.left-X)*q).toFixed(2)}px,${((g.top+2-Y)*q).toFixed(2)}px,0) scale(${z.toFixed(5)})`;big.style.opacity=q<1?1:0;hlogo.style.opacity=q<1?0:1}
- hlogo.style.pointerEvents=s>.3?"auto":"none";
+ FR.forEach(([e,im],k)=>{const q=k?clampN(s-k+1,0,1):1;e.style.visibility=q>0&&s<k+1?"visible":"hidden";e.style.opacity=ease(q);
+  if(!rm)im.style.transform=`scale(${(1.07-.07*clampN((s-k+1)/1,0,1)+.03*clampN(s-k,0,1)).toFixed(4)})`});
+ document.querySelectorAll("#caps .cap").forEach(c=>{const d=s-+c.dataset.k,o=ease(1-clampN((Math.abs(d)-.06)/.4,0,1));c.style.opacity=o;c.style.transform=rm?"none":`translate3d(0,${(-d*40).toFixed(1)}px,0)`;c.style.visibility=o>.01?"visible":"hidden";c.style.pointerEvents=o>.6?"auto":"none"});
 }
 /* 글자가 차례로 밝아지는 문단 */
 let SAY=[];
@@ -419,13 +420,15 @@ function tone(){
  if(ftEl.getBoundingClientRect().top<=m)x="rust";
  if(DB.tone!==x)DB.tone=x;if((DB.hd||"")!==hd)DB.hd=hd;
 }
-function frame(){
+function frame(now){
  raf=0;tone();placeFoot();
- if(cur!=="home"){hlogo.style.opacity=1;hlogo.style.pointerEvents="auto";return}
- const g=targetS(),d=g-curS;curS=rm||Math.abs(d)<.0006?g:curS+d*.2;
+ if(cur!=="home"){lastT=0;return}
+ const g=targetS(),dt=lastT?Math.min(.034,(now-lastT)/1000):.016;lastT=now;
+ velS+=((g-curS)*24-velS*9.8)*dt;curS+=velS*dt;
+ const rest=Math.abs(g-curS)<.0008&&Math.abs(velS)<.004;if(rest){curS=g;velS=0;lastT=0}
  if(curS!==lastS){placeStory(curS);lastS=curS}
  placeSay();placeDrift();placeGrow();
- if(curS!==g)raf=requestAnimationFrame(frame);
+ if(!rest)raf=requestAnimationFrame(frame);
 }
 function kick(){if(!raf)raf=requestAnimationFrame(frame)}
 function startStory(){addEventListener("scroll",kick,{passive:true});addEventListener("resize",()=>{lastS=-1;kick()});document.addEventListener("visibilitychange",kick);curS=targetS();kick();if(document.fonts)document.fonts.ready.then(()=>{lastS=-1;kick()})}
@@ -595,37 +598,45 @@ function fbSheet(p){
 const F={mode:"cat",cat:"all",q:"",stay:"shilla",sel:null};
 let map=null,markers={},baseLayer=null,fallback=false,tileErr=0,nearLayer=null,altTiles=false,realLayer=null,REAL=[],realKey="",realSeq=0,SRES=null;
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-function initMap(){
+let GL=window.L,KP=null,mapBusy=false;
+const onMap=s=>KP?s.replace(/OpenStreetMap/g,ko()?"카카오맵":"Kakao Map"):s;
+async function initMap(){
  if(map){map.invalidateSize();return}
- if(typeof window.L==="undefined"){$("map").innerHTML=`<div class="empty" style="padding-top:120px">${K("지도 라이브러리를 불러오지 못했어요. 아래 목록으로 찾아 주세요.","Couldn't load the map library. Use the list instead.")}</div>`;return}
- map=window.L.map("map",{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([35.135,129.095],12);
- baseLayer=window.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
- baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback){if(!altTiles){altTiles=true;tileErr=0;map.removeLayer(baseLayer);baseLayer=window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback)useFallback()});baseLayer.on("tileload",()=>{tileErr=-999})}else useFallback()}});
+ if(mapBusy)return;mapBusy=true;
+ const kk=window.loadKakaoMap?await window.loadKakaoMap():null;
+ if(kk){GL=kk;KP=kk.places;map=kk.map("map",[35.135,129.095],12);map.on("click",()=>{F.sel=null;paintMarkers()});addPins();realKey="";renderMap(true);fixPins();return}
+  if(typeof window.L==="undefined"){$("map").innerHTML=`<div class="empty" style="padding-top:120px">${K("지도 라이브러리를 불러오지 못했어요. 아래 목록으로 찾아 주세요.","Couldn't load the map library. Use the list instead.")}</div>`;return}
+ map=GL.map("map",{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([35.135,129.095],12);
+ baseLayer=GL.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback){if(!altTiles){altTiles=true;tileErr=0;map.removeLayer(baseLayer);baseLayer=GL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);baseLayer.on("tileerror",()=>{tileErr++;if(tileErr>=3&&!fallback)useFallback()});baseLayer.on("tileload",()=>{tileErr=-999})}else useFallback()}});
  baseLayer.on("tileload",()=>{tileErr=-999});
  map.on("click",()=>{F.sel=null;paintMarkers()});
- PLACES.filter(p=>p.ll).forEach(p=>{
-  const m=window.L.marker(p.ll,{icon:icon(p),keyboard:true,title:pname(p)}).addTo(map);
-  m.bindTooltip(pname(p),{direction:"top",offset:[0,-34]});
-  m.on("click",()=>{F.sel=p.id;paintMarkers();renderList();placeSheet(p)});
-  markers[p.id]=m;
- });
+ addPins();
  setTimeout(()=>{if(tileErr>0&&tileErr<999&&!fallback)useFallback()},4000);
  renderMap(true);
 }
-function icon(p,dim,sel){return window.L.divIcon({className:"",html:`<span class="mk ${p.cat==="stay"?"stay":""} ${dim?"dim":""} ${sel?"sel":""}">${svg(p.cat)}</span>`,iconSize:[38,38],iconAnchor:[19,38]})}
+function addPins(){PLACES.filter(p=>p.ll).forEach(p=>{
+  const m=GL.marker(p.ll,{icon:icon(p),keyboard:true,title:pname(p)}).addTo(map);
+  m.bindTooltip(pname(p),{direction:"top",offset:[0,-34]});
+  m.on("click",()=>{F.sel=p.id;paintMarkers();renderList();placeSheet(p)});
+  markers[p.id]=m;
+ })}
+/* 제휴처 핀을 카카오맵에 등록된 실제 위치로 옮긴다 (이름이 같고 3km 안일 때만) */
+async function fixPins(){const nm=x=>x.replace(/\s/g,"");for(const p of PLACES.filter(p=>p.ll)){try{const r=(await KP.find(p.name)).find(x=>nm(x.n).includes(nm(p.name))&&hav(p.ll,x.ll)<3);if(r){p.ll=r.ll;markers[p.id].setLatLng(r.ll)}}catch(e){}}renderMap(true)}
+function icon(p,dim,sel){return GL.divIcon({className:"",html:`<span class="mk ${p.cat==="stay"?"stay":""} ${dim?"dim":""} ${sel?"sel":""}">${svg(p.cat)}</span>`,iconSize:[38,38],iconAnchor:[19,38]})}
 function useFallback(){
  fallback=true;if(baseLayer)map.removeLayer(baseLayer);
  $("map").style.background="#f2ede3";
  const sea=[[35.30,129.26],[35.25,129.25],[35.20,129.23],[35.185,129.212],[35.168,129.19],[35.160,129.176],[35.157,129.162],[35.1555,129.147],[35.162,129.135],[35.163,129.128],[35.155,129.12],[35.149,129.117],[35.135,129.115],[35.122,129.103],[35.128,129.085],[35.118,129.065],[35.112,129.048],[35.104,129.040],[35.097,129.033],[35.093,129.023],[35.080,129.012],[35.068,128.995],[35.055,128.965],[35.060,128.94],[34.95,128.90],[34.95,129.40],[35.30,129.40]];
  const yd=[[35.098,129.036],[35.093,129.060],[35.080,129.078],[35.060,129.086],[35.050,129.070],[35.058,129.048],[35.075,129.038]];
- window.L.polygon(sea,{stroke:false,fillColor:"#bfdde6",fillOpacity:1,interactive:false}).addTo(map);
- window.L.polygon(yd,{color:"#e4dccb",weight:1,fillColor:"#f2ede3",fillOpacity:1,interactive:false}).addTo(map);
- window.L.polyline([[35.152,129.118],[35.144,129.108],[35.137,129.100]],{color:"#9fb7c2",weight:3,dashArray:"6 5",interactive:false}).addTo(map);
- AREAS.forEach(a=>window.L.marker([a[2],a[3]],{interactive:false,icon:window.L.divIcon({className:"",html:`<span class="mklabel">${ko()?a[0]:tr(a[1])}</span>`,iconSize:[80,16],iconAnchor:[40,8]})}).addTo(map));
+ GL.polygon(sea,{stroke:false,fillColor:"#bfdde6",fillOpacity:1,interactive:false}).addTo(map);
+ GL.polygon(yd,{color:"#e4dccb",weight:1,fillColor:"#f2ede3",fillOpacity:1,interactive:false}).addTo(map);
+ GL.polyline([[35.152,129.118],[35.144,129.108],[35.137,129.100]],{color:"#9fb7c2",weight:3,dashArray:"6 5",interactive:false}).addTo(map);
+ AREAS.forEach(a=>GL.marker([a[2],a[3]],{interactive:false,icon:GL.divIcon({className:"",html:`<span class="mklabel">${ko()?a[0]:tr(a[1])}</span>`,iconSize:[80,16],iconAnchor:[40,8]})}).addTo(map));
  Object.values(markers).forEach(m=>{m.remove();m.addTo(map)});
  mapNote();
 }
-function mapNote(){$("mapNote").innerHTML=fallback?K("이 미리보기 환경에서는 지도 타일을 불러올 수 없어 간이 지도로 보여요. 배포한 사이트에서는 실제 지도(OpenStreetMap)가 표시돼요. 핀 위치는 지역 기준 대략값이에요.","Map tiles can't load in this preview, so a simplified map is shown. The deployed site shows the real map (OpenStreetMap). Pin positions are approximate."):t("mapDemo")}
+function mapNote(){$("mapNote").innerHTML=fallback?K("이 미리보기 환경에서는 지도 타일을 불러올 수 없어 간이 지도로 보여요. 배포한 사이트에서는 실제 지도(OpenStreetMap)가 표시돼요. 핀 위치는 지역 기준 대략값이에요.","Map tiles can't load in this preview, so a simplified map is shown. The deployed site shows the real map (OpenStreetMap). Pin positions are approximate."):onMap(t("mapDemo"))}
 function filtered(){
  let list=PLACES.filter(p=>p.ll&&(F.cat==="all"||p.cat===F.cat));
  if(F.q){const q=F.q.toLowerCase();list=list.filter(p=>(p.name+p.en+p.area+p.aen).toLowerCase().includes(q))}
@@ -653,7 +664,7 @@ function renderMap(fit){
  paintMarkers();
  const {list,base}=filtered();
  if(nearLayer){map.removeLayer(nearLayer);nearLayer=null}
- if(F.mode==="near"){nearLayer=window.L.layerGroup([window.L.circle(base.ll,{radius:1000,color:"#12150a",weight:1.5,fillColor:"#12150a",fillOpacity:.06,interactive:false}),window.L.circleMarker(base.ll,{radius:9,color:"#fff",weight:3,fillColor:"#12150a",fillOpacity:1}).bindTooltip(ko()?base.name:tr(base.en),{permanent:false})]).addTo(map)}
+ if(F.mode==="near"){nearLayer=GL.layerGroup([GL.circle(base.ll,{radius:1000,color:"#12150a",weight:1.5,fillColor:"#12150a",fillOpacity:.06,interactive:false}),GL.circleMarker(base.ll,{radius:9,color:"#fff",weight:3,fillColor:"#12150a",fillOpacity:1}).bindTooltip(ko()?base.name:tr(base.en),{permanent:false})]).addTo(map)}
  if(fit){const pts=(F.mode==="near"?[base.ll].concat(list.slice(0,4).map(p=>p.ll)):list.map(p=>p.ll));if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:15});else if(pts.length)map.setView(pts[0],15)}
 }
 $("mapMode").onclick=e=>{const b=e.target.closest("button");if(b){F.mode=b.dataset.m;renderMap(true)}};
@@ -679,7 +690,8 @@ async function loadReal(){
  const base=STAYS.find(x=>x.id===F.stay)||STAYS[0];const key=F.stay+"|"+F.cat;
  if(key===realKey&&REAL.length){paintReal(REAL,t("osmT"));return}
  realKey=key;REAL=[];const seq=++realSeq;
- box.innerHTML=`<div class="realhd"><h3>${t("osmT")}</h3><span>${t("osmSrc")}</span></div><p class="note">${t("osmLoad")}</p>`;
+ box.innerHTML=`<div class="realhd"><h3>${t("osmT")}</h3><span>${KP?"Kakao Map":t("osmSrc")}</span></div><p class="note">${t("osmLoad")}</p>`;
+ if(KP){try{const a=await KP.near(F.cat,base.ll);if(seq!==realSeq)return;REAL=a.map(x=>({...x,d:hav(base.ll,x.ll)})).sort((x,y)=>x.d-y.d).slice(0,15);paintReal(REAL,t("osmT"))}catch(e){if(seq!==realSeq)return;realKey="";paintReal([],t("osmT"),true)}return}
  const q=(OSMQ[F.cat]||OSMQ.all).split(";").map(x=>x+"(around:1000,"+base.ll[0]+","+base.ll[1]+");").join("");
  try{
   const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
@@ -692,7 +704,8 @@ async function loadReal(){
 }
 async function geoSearch(q){
  const seq=++realSeq;SRES={items:[],loading:true};
- $("realBox").innerHTML=`<div class="realhd"><h3>${t("sres")}</h3><span>${t("osmSrc")}</span></div><p class="note">${t("osmLoad")}</p>`;
+ $("realBox").innerHTML=`<div class="realhd"><h3>${t("sres")}</h3><span>${KP?"Kakao Map":t("osmSrc")}</span></div><p class="note">${t("osmLoad")}</p>`;
+ if(KP){try{const a=await KP.find(q);if(seq!==realSeq)return;const base=STAYS.find(x=>x.id===F.stay)||STAYS[0];SRES={items:a.map(x=>({...x,d:hav(base.ll,x.ll)}))};paintReal(SRES.items,t("sres"));const pts=a.map(x=>x.ll);if(pts.length===1)map.setView(pts[0],16);else if(pts.length)map.fitBounds(pts)}catch(e){if(seq!==realSeq)return;SRES={items:[],err:true};paintReal([],t("sres"),true)}return}
  try{
   const u="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=kr&bounded=1&viewbox=128.75,35.40,129.35,34.95&accept-language="+(ko()?"ko":lang+",en")+"&q="+encodeURIComponent(q);
   const r=await fetch(u,{headers:{"Accept":"application/json"}});if(!r.ok)throw 0;const j=await r.json();if(seq!==realSeq)return;
@@ -705,15 +718,15 @@ async function geoSearch(q){
 function clearReal(){if(realLayer&&map){map.removeLayer(realLayer);realLayer=null}}
 function paintReal(items,title,err){
  const box=$("realBox");
- box.innerHTML=`<div class="realhd"><h3>${title}</h3><span>${t("osmSrc")}</span></div>`+(err?`<p class="note">${t("osmErr")}</p>`:items.length?`<div class="plist real">${items.map(x=>`<button class="place real" data-real="${x.id}"><span class="ico">${svg(x.k)}</span><span><b>${esc(x.n)}</b><span>${x.k==="spot"?esc(x.sub||""):t(x.k)} · ${distTxt(x.d)} · ${walkTxt(x.d)}</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join("")}</div>`:`<p class="note">${t("osmNone")}</p>`);
+ box.innerHTML=`<div class="realhd"><h3>${title}</h3><span>${KP?"Kakao Map":t("osmSrc")}</span></div>`+(err?`<p class="note">${t("osmErr")}</p>`:items.length?`<div class="plist real">${items.map(x=>`<button class="place real" data-real="${x.id}"><span class="ico">${svg(x.k)}</span><span><b>${esc(x.n)}</b><span>${x.k==="spot"?esc(x.sub||""):t(x.k)} · ${distTxt(x.d)} · ${walkTxt(x.d)}</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join("")}</div>`:`<p class="note">${t("osmNone")}</p>`);
  clearReal();if(!map||!items.length)return;
- realLayer=window.L.layerGroup(items.map(x=>window.L.circleMarker(x.ll,{radius:8,color:"#fff",weight:3,fillColor:"#12150a",fillOpacity:1}).bindTooltip(esc(x.n),{direction:"top"}).on("click",()=>realSheet(x)))).addTo(map);
+ realLayer=GL.layerGroup(items.map(x=>GL.circleMarker(x.ll,{radius:8,color:"#fff",weight:3,fillColor:"#12150a",fillOpacity:1}).bindTooltip(esc(x.n),{direction:"top"}).on("click",()=>realSheet(x)))).addTo(map);
 }
 function realSheet(x){
  const a=osmAddr(x.g),h=x.g.opening_hours;
- open(esc(x.n),`<dl class="kv" style="margin-bottom:16px">${x.k==="spot"?"":`<dt>${K("분류","Type")}</dt><dd>${t(x.k)}</dd>`}${a?`<dt>${t("addr")}</dt><dd>${esc(a)}</dd>`:""}${h?`<dt>${t("hours")}</dt><dd>${esc(h)}</dd>`:""}<dt>${t("near")}</dt><dd>${distTxt(x.d)} · ${walkTxt(x.d)}</dd></dl>
- <p class="note" style="margin-bottom:16px">${t("osmCv")}</p>
- <div class="grid g2" style="gap:10px"><a class="btn line full" href="${kmapLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn full" href="${krouteLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`);
+ open(esc(x.n),`<dl class="kv" style="margin-bottom:16px">${x.k==="spot"?"":`<dt>${K("분류","Type")}</dt><dd>${t(x.k)}</dd>`}${a?`<dt>${t("addr")}</dt><dd>${esc(a)}</dd>`:""}${h?`<dt>${t("hours")}</dt><dd>${esc(h)}</dd>`:""}${x.g.phone?`<dt>${K("전화","Phone")}</dt><dd><a href="tel:${esc(x.g.phone)}">${esc(x.g.phone)}</a></dd>`:""}<dt>${t("near")}</dt><dd>${distTxt(x.d)} · ${walkTxt(x.d)}</dd></dl>
+ <p class="note" style="margin-bottom:16px">${x.url?"":t("osmCv")}</p>
+ <div class="grid g2" style="gap:10px"><a class="btn line full" href="${x.url||kmapLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("kmap")}</a><a class="btn full" href="${krouteLink(x.n,x.ll)}" target="_blank" rel="noopener">${t("route")}</a></div>`);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-real]");if(!b)return;const x=(SRES&&SRES.items||[]).concat(REAL).find(y=>y.id===b.dataset.real);if(x){if(map){const f=()=>map.setView(x.ll,17);if(map._animatingZoom)map.once("zoomend",f);else f()}realSheet(x)}});
 
