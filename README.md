@@ -2,7 +2,9 @@
 
 부산에 머무는 출장자·워케이셔너를 위한 생활 패스 프로토타입 (팀 디역비)
 
-배포: https://b-passliving-with-business.onrender.com
+사이트: https://park-sm1.github.io/B-PASSLIVING-With-Business/
+
+GitHub Pages로 열린다. `main`에 올리면 1~2분 뒤 자동으로 바뀐다.
 
 ## 실행
 ```
@@ -21,7 +23,7 @@ npm start   # http://localhost:3000
 ## 지도
 카카오맵을 쓴다. 키가 없으면 OpenStreetMap 지도로 자동 전환된다.
 - 카카오 개발자사이트에서 JavaScript 키를 받고, 그 키에 사이트 주소를 도메인으로 등록한다
-- Render 환경변수에 `KAKAO_MAP_KEY` 로 넣는다
+- `public/js/config.js`의 `kakaoMapKey`에 넣는다 (서버로 띄울 때는 환경변수 `KAKAO_MAP_KEY`도 된다)
 
 ## 구조
 - `public/index.html`: 화면 마크업과 기능 (로그인, 패스 구매, 바우처, 지도, 16개 언어)

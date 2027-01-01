@@ -1,8 +1,9 @@
 /* 카카오맵을 기존 지도 코드가 쓰는 모양(Leaflet과 같은 이름)으로 감싼다.
-   키는 서버 환경변수 KAKAO_MAP_KEY 에서 온다. 키가 없거나 불러오지 못하면 null 을 돌려주고 OpenStreetMap 지도를 쓴다. */
+   키는 js/config.js 또는 서버 환경변수 KAKAO_MAP_KEY 에서 온다. 키가 없거나 불러오지 못하면 null 을 돌려주고 OpenStreetMap 지도를 쓴다. */
 window.loadKakaoMap = async function () {
-  let key = "";
-  try { key = (await (await fetch("/api/config")).json()).kakaoMapKey || "" } catch (e) {}
+  let key = (window.BPASS_CONFIG || {}).kakaoMapKey || "";
+  /* 서버(Render)로 띄웠을 때만 환경변수에서 받는다 */
+  if (!key && !/\.github\.io$/.test(location.hostname)) try { key = (await (await fetch("/api/config")).json()).kakaoMapKey || "" } catch (e) {}
   if (!key) return null;
   const ok = await new Promise(done => {
     const s = document.createElement("script"), t = setTimeout(() => done(false), 8000);
